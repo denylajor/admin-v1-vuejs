@@ -1,0 +1,914 @@
+/*
+* demo.css
+* File include item demo only specific css only
+******************************************************************************/
+
+.menu .app-brand.demo {
+  height: 76px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding: 0 1.25rem;
+}
+
+.app-brand-logo.demo svg {
+  width: 22px;
+  height: 38px;
+}
+
+.app-brand-text.demo {
+  font-size: 1.75rem;
+  letter-spacing: -0.5px;
+  text-transform: lowercase;
+}
+
+/* ! For .layout-navbar-fixed added fix padding top tpo .layout-page */
+/* Detached navbar */
+.layout-navbar-fixed
+  .layout-wrapper:not(.layout-horizontal):not(.layout-without-menu)
+  .layout-page {
+  padding-top: 76px !important;
+}
+/* Default navbar */
+.layout-navbar-fixed .layout-wrapper:not(.layout-without-menu) .layout-page {
+  padding-top: 64px !important;
+}
+
+/* Navbar page z-index issue solution */
+.content-wrapper .navbar {
+  z-index: auto;
+}
+
+/*
+* Content
+******************************************************************************/
+
+.demo-blocks > * {
+  display: block !important;
+}
+
+.demo-inline-spacing > * {
+  margin: 1rem 0.375rem 0 0 !important;
+}
+
+.demo-vertical-spacing > * {
+  margin-top: 1rem !important;
+  margin-bottom: 0 !important;
+}
+.demo-vertical-spacing.demo-only-element > :first-child {
+  margin-top: 0 !important;
+}
+
+.demo-vertical-spacing-lg > * {
+  margin-top: 1.875rem !important;
+  margin-bottom: 0 !important;
+}
+.demo-vertical-spacing-lg.demo-only-element > :first-child {
+  margin-top: 0 !important;
+}
+
+.demo-vertical-spacing-xl > * {
+  margin-top: 5rem !important;
+  margin-bottom: 0 !important;
+}
+.demo-vertical-spacing-xl.demo-only-element > :first-child {
+  margin-top: 0 !important;
+}
+
+.rtl-only {
+  display: none !important;
+  text-align: left !important;
+  direction: ltr !important;
+}
+
+[dir="rtl"] .rtl-only {
+  display: block !important;
+}
+
+/*
+* Layout demo
+******************************************************************************/
+
+.layout-demo-wrapper {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  margin-top: 1rem;
+}
+.layout-demo-placeholder img {
+  width: 900px;
+}
+.layout-demo-info {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* ==========================================================================
+   BANK BRI MODERN SIDEBAR THEME (#003a70) & DYNAMIC MICRO-ANIMATIONS
+   ========================================================================== */
+
+.bgi-logo-wrapper {
+  /* background: rgba(255, 255, 255, 0.98); */
+  padding: 6px 14px;
+  /* border-radius: 10px; */
+  /* box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* border: 1px solid rgba(255, 255, 255, 0.8); */
+}
+
+.bgi-logo-wrapper:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.bgi-badge-cro {
+  background: linear-gradient(135deg, #ff9e1b 0%, #ff7a00 100%);
+  color: #003a70 !important;
+  font-weight: 800;
+  font-size: 0.66rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 6px rgba(255, 158, 27, 0.4);
+  text-transform: uppercase;
+}
+
+/* Sidebar Menu Inner Polish (Lebih Mepet Ke Kiri) */
+.bg-menu-theme .menu-inner {
+  padding-right: 0.2rem !important;
+  padding-left: 0.2rem !important;
+}
+
+.bg-menu-theme .menu-inner .menu-item {
+  margin-bottom: 0.22rem;
+}
+
+/* Micro-animations on Top-Level Menu Links (Lebih Mepet Ke Kiri) */
+.bg-menu-theme .menu-inner > .menu-item > .menu-link {
+  border-radius: 8px !important;
+  padding: 0.65rem 0.6rem !important;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bg-menu-theme .menu-inner > .menu-item > .menu-link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.15) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.bg-menu-theme .menu-inner > .menu-item > .menu-link:hover::after {
+  opacity: 1;
+}
+
+.bg-menu-theme .menu-inner > .menu-item > .menu-link .menu-icon {
+  font-size: 1.35rem;
+  margin-right: 0.65rem !important;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.3s ease;
+}
+
+.bg-menu-theme .menu-inner > .menu-item > .menu-link:hover .menu-icon {
+  transform: scale(1.18) rotate(4deg);
+}
+
+/* Active State Enhancement for Top-Level Menu & Open Dropdowns */
+.bg-menu-theme .menu-inner > .menu-item.active > .menu-link,
+.bg-menu-theme .menu-inner > .menu-item.active.open > .menu-link.menu-toggle {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 158, 27, 0.25) 0%,
+    rgba(0, 82, 156, 0.55) 100%
+  ) !important;
+  border-left: 4px solid #ff9e1b !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(0, 20, 45, 0.4) !important;
+}
+
+.bg-menu-theme
+  .menu-inner
+  > .menu-item.open
+  > .menu-link.menu-toggle:not(.active) {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   SUB-MENU (.menu-sub) MODERN BRI STYLING (LEBIH MEPET KE KIRI)
+   ========================================================================== */
+
+.bg-menu-theme .menu-sub {
+  padding-top: 0.25rem !important;
+  padding-bottom: 0.3rem !important;
+  margin: 0 !important;
+}
+
+.bg-menu-theme .menu-sub > .menu-item > .menu-link {
+  padding: 0.6rem 0.6rem 0.6rem 2.05rem !important;
+  margin: 0.15rem 0.2rem !important;
+  border-radius: 6px !important;
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  color: #cce2ff !important;
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border-left: none !important;
+}
+
+/* Perfectly positioned bullet indicator (`:before`) at left: 0.85rem (Lebih Mepet Ke Kiri) */
+.bg-menu-theme .menu-sub > .menu-item > .menu-link:before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0.85rem !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background-color: rgba(204, 226, 255, 0.6) !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* Sub-menu Hover */
+.bg-menu-theme .menu-sub > .menu-item > .menu-link:not(.active):hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+  transform: translateX(4px);
+}
+
+.bg-menu-theme .menu-sub > .menu-item > .menu-link:not(.active):hover:before {
+  background-color: #ff9e1b !important;
+  transform: translateY(-50%) scale(1.35) !important;
+  box-shadow: 0 0 6px rgba(255, 158, 27, 0.6) !important;
+}
+
+/* Sub-menu Active State */
+.bg-menu-theme .menu-sub > .menu-item.active > .menu-link {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 158, 27, 0.28) 0%,
+    rgba(0, 82, 156, 0.65) 100%
+  ) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 14px rgba(0, 20, 45, 0.35) !important;
+  transform: translateX(3px);
+  border-left: 3px solid #ff9e1b !important;
+}
+
+.bg-menu-theme .menu-sub > .menu-item.active > .menu-link:before {
+  background-color: #ff9e1b !important;
+  width: 8px !important;
+  height: 8px !important;
+  border: none !important;
+  box-shadow:
+    0 0 8px #ff9e1b,
+    0 0 3px #ff9e1b !important;
+}
+
+/* BRI Sidebar Status Card */
+.bgi-sidebar-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1.2rem 0.5rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+.bgi-sidebar-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 158, 27, 0.25) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.bgi-status-indicator {
+  width: 10px;
+  height: 10px;
+  background-color: #28c76f;
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px #28c76f,
+    0 0 4px #28c76f;
+  animation: briPulse 2s infinite;
+}
+
+@keyframes briPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(40, 199, 111, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(40, 199, 111, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(40, 199, 111, 0);
+  }
+}
+
+.bgi-card-badge {
+  background: rgba(255, 158, 27, 0.2);
+  color: #ff9e1b;
+  border: 1px solid rgba(255, 158, 27, 0.4);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   BRI MODERN NAVBAR STYLING (#003a70 / #ff9e1b)
+   ========================================================================== */
+
+/* Modern Search Box */
+.bgi-navbar-search {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 10px !important;
+  padding: 0.4rem 1rem !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  display: flex !important;
+  align-items: center !important;
+  min-width: 260px;
+}
+
+.bgi-navbar-search:focus-within {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: #ff9e1b !important;
+  box-shadow: 0 0 0 3px rgba(255, 158, 27, 0.25) !important;
+}
+
+.bgi-navbar-search input {
+  color: #ffffff !important;
+  background: transparent !important;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+}
+
+.bgi-navbar-search input::placeholder {
+  color: rgba(204, 226, 255, 0.65) !important;
+}
+
+.bgi-search-shortcut {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #cce2ff;
+  border-radius: 6px;
+  padding: 2px 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Navbar System Status Pill */
+.bgi-navbar-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 0.45rem 0.95rem;
+  border-radius: 50px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+.bgi-navbar-pill:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 158, 27, 0.25) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  border-color: #ff9e1b;
+  transform: translateY(-1px);
+}
+
+.bgi-pill-indicator {
+  width: 8px;
+  height: 8px;
+  background-color: #28c76f;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #28c76f;
+}
+
+/* Navbar Notification / Action Icon */
+.bgi-nav-icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffffff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bgi-nav-icon-btn:hover {
+  background: #ff9e1b !important;
+  color: #003a70 !important;
+  border-color: #ff9e1b !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 158, 27, 0.4);
+}
+
+.bgi-nav-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ff9e1b;
+  color: #003a70;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Navbar User Avatar Ring & Glow */
+.bgi-user-dropdown-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50px;
+  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: all 0.28s ease;
+  color: #ffffff !important;
+}
+
+.bgi-user-dropdown-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ff9e1b;
+}
+
+.bgi-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #ff9e1b;
+  padding: 1px;
+  object-fit: cover;
+}
+
+.bgi-user-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.bgi-user-role {
+  font-size: 0.7rem;
+  color: #ff9e1b;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Navbar Welcome Greeting Box */
+.bgi-welcome-box {
+  /* background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%); */
+  /* border: 1px solid rgba(255, 255, 255, 0.18); */
+  /* border-radius: 12px; */
+  padding: 0.42rem 1.1rem;
+  /* box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); */
+  /* backdrop-filter: blur(8px); */
+  transition: all 0.28s ease;
+}
+
+/* .bgi-welcome-box:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 158, 27, 0.08) 100%
+  );
+  border-color: rgba(255, 158, 27, 0.5);
+  transform: translateY(-1px);
+} */
+
+.bgi-welcome-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 158, 27, 0.18);
+  border: 1px solid rgba(255, 158, 27, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   BRI MODERN CONTENT / DASHBOARD STYLING (#003a70 / #ff9e1b)
+   ========================================================================== */
+
+/* Hero Banner Card (Glassmorphic Mesh Gradient & Glowing Orbs) */
+.bgi-hero-card {
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(255, 158, 27, 0.3) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 10% 85%,
+      rgba(0, 207, 232, 0.2) 0%,
+      transparent 50%
+    ),
+    linear-gradient(135deg, #003a70 0%, #001f40 55%, #000d1a 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 16px 36px rgba(0, 58, 112, 0.32),
+    0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s ease;
+}
+
+.bgi-hero-card::after {
+  content: "";
+  position: absolute;
+  top: -35%;
+  right: -5%;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 158, 27, 0.28) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  animation: briHeroFloat 6s ease-in-out infinite alternate;
+}
+
+@keyframes briHeroFloat {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(-15px, 15px) scale(1.1);
+  }
+}
+
+.bgi-hero-badge {
+  background: rgba(255, 158, 27, 0.18) !important;
+  color: #ffb84d !important;
+  border: 1px solid rgba(255, 158, 27, 0.45) !important;
+  padding: 5px 14px;
+  border-radius: 30px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(255, 158, 27, 0.2);
+}
+
+.bgi-hero-kpi {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 14px !important;
+  padding: 1.1rem 1.35rem !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.bgi-hero-kpi:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: #ff9e1b !important;
+  transform: translateY(-5px) scale(1.02) !important;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.35),
+    0 0 20px rgba(255, 158, 27, 0.25) !important;
+}
+
+/* Modern Executive Metric Cards (.bgi-stat-card) */
+.bgi-stat-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%) !important;
+  border: 1px solid rgba(0, 58, 112, 0.09) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 6px 22px rgba(0, 30, 65, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.02) !important;
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  overflow: hidden;
+  position: relative;
+}
+
+.bgi-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #003a70 0%, #ff9e1b 100%);
+  opacity: 0.85;
+  transition: all 0.3s ease;
+}
+
+.bgi-stat-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow:
+    0 16px 36px rgba(0, 58, 112, 0.14),
+    0 0 0 1px rgba(0, 58, 112, 0.18) !important;
+  border-color: rgba(0, 58, 112, 0.22) !important;
+}
+
+.bgi-stat-card:hover::before {
+  height: 6px;
+  box-shadow: 0 2px 12px rgba(255, 158, 27, 0.45);
+}
+
+.bgi-stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bgi-stat-card:hover .bgi-stat-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.bgi-stat-icon.primary {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 58, 112, 0.18) 0%,
+    rgba(0, 58, 112, 0.06) 100%
+  ) !important;
+  color: #003a70 !important;
+  border: 1px solid rgba(0, 58, 112, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 58, 112, 0.15);
+}
+
+.bgi-stat-icon.warning {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 158, 27, 0.22) 0%,
+    rgba(255, 158, 27, 0.08) 100%
+  ) !important;
+  color: #e68a00 !important;
+  border: 1px solid rgba(255, 158, 27, 0.35);
+  box-shadow: 0 4px 14px rgba(255, 158, 27, 0.2);
+}
+
+.bgi-stat-icon.success {
+  background: linear-gradient(
+    135deg,
+    rgba(40, 199, 111, 0.22) 0%,
+    rgba(40, 199, 111, 0.08) 100%
+  ) !important;
+  color: #28c76f !important;
+  border: 1px solid rgba(40, 199, 111, 0.35);
+  box-shadow: 0 4px 14px rgba(40, 199, 111, 0.2);
+}
+
+.bgi-stat-icon.info {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 207, 232, 0.22) 0%,
+    rgba(0, 207, 232, 0.08) 100%
+  ) !important;
+  color: #00bacf !important;
+  border: 1px solid rgba(0, 207, 232, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 207, 232, 0.2);
+}
+
+/* Section Cards (.bgi-section-card) & Tables */
+.bgi-section-card {
+  border: 1px solid rgba(0, 58, 112, 0.09) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    0 10px 30px rgba(0, 30, 65, 0.05),
+    0 1px 3px rgba(0, 0, 0, 0.02) !important;
+  background: #ffffff !important;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.bgi-section-card:hover {
+  box-shadow: 0 14px 40px rgba(0, 30, 65, 0.09) !important;
+  border-color: rgba(0, 58, 112, 0.16) !important;
+}
+
+.bgi-card-header {
+  border-bottom: 1px solid rgba(0, 58, 112, 0.08) !important;
+  padding: 1.35rem 1.6rem !important;
+  background: linear-gradient(145deg, #f8fafc 0%, #ffffff 100%) !important;
+}
+
+.bgi-list-item {
+  padding: 1.15rem 1.6rem !important;
+  border-bottom: 1px solid #f1f5f9 !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.bgi-list-item:last-child {
+  border-bottom: none !important;
+}
+
+.bgi-list-item:hover {
+  background: rgba(0, 58, 112, 0.035) !important;
+  transform: translateX(5px);
+  border-left: 3px solid #003a70 !important;
+  padding-left: 1.8rem !important;
+}
+
+/* Animated Shimmer Progress Bars */
+.bgi-progress-bar {
+  height: 10px !important;
+  border-radius: 12px !important;
+  background: #f1f5f9 !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+  overflow: hidden !important;
+}
+
+.bgi-progress-fill {
+  height: 100% !important;
+  border-radius: 12px !important;
+  background: linear-gradient(
+    90deg,
+    #003a70 0%,
+    #ff9e1b 50%,
+    #003a70 100%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: briProgressShimmer 3s ease infinite !important;
+  box-shadow: 0 2px 6px rgba(0, 58, 112, 0.2) !important;
+}
+
+@keyframes briProgressShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ==========================================================================
+   BRI MODERN FOOTER STYLING (#003a70 / #ff9e1b)
+   ========================================================================== */
+
+.bgi-footer-badge {
+  background: rgba(255, 158, 27, 0.18);
+  color: #ff9e1b;
+  border: 1px solid rgba(255, 158, 27, 0.4);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bgi-footer-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.35rem 0.8rem;
+  border-radius: 50px;
+  color: #ffffff !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.25s ease;
+}
+
+.bgi-footer-pill:hover {
+  background: rgba(255, 158, 27, 0.22);
+  border-color: #ff9e1b;
+  color: #ff9e1b !important;
+  transform: translateY(-2px);
+}
+
+.bgi-footer-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff9e1b;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   BRI FULL WIDTH FLUID LAYOUT OVERRIDES (Lebih Full ke Kiri dan ke Kanan)
+   ========================================================================== */
+
+/* 1. Make Navbar Detached expand full width across layout-page */
+.layout-navbar.navbar-detached.container-xxl,
+.layout-navbar.navbar-detached.container-fluid {
+  max-width: calc(100% - 3rem) !important;
+  width: calc(100% - 3rem) !important;
+  margin: 1rem auto 0 !important;
+}
+
+@media (max-width: 1199.98px) {
+  .layout-navbar.navbar-detached.container-xxl,
+  .layout-navbar.navbar-detached.container-fluid {
+    max-width: calc(100% - 2rem) !important;
+    width: calc(100% - 2rem) !important;
+    margin: 0.75rem auto 0 !important;
+  }
+}
+
+/* 2. Make Content Container & Modules expand full width */
+.layout-page .content-wrapper .container-xxl,
+.layout-page .content-wrapper .container-fluid {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 1.5rem !important;
+  padding-right: 1.5rem !important;
+}
+
+@media (max-width: 1199.98px) {
+  .layout-page .content-wrapper .container-xxl,
+  .layout-page .content-wrapper .container-fluid {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
+
+/* Remove redundant double padding when container is nested inside container */
+.container-xxl .container-xxl,
+.container-fluid .container-xxl,
+.container-fluid .container-fluid,
+.container-xxl .container-fluid {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
