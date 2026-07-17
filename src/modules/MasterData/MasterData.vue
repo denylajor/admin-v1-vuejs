@@ -22,7 +22,7 @@ const loadMenu = async () => {
     console.log(response.data);
     dataMasterMenu.value = response.data;
   } catch (err) {
-    err.preventDefault();
+    console.log(err);
     toast.error("Data gagal diambil");
   } finally {
     loading.value = false;
