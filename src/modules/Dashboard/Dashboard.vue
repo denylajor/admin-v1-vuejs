@@ -16,13 +16,6 @@ const token = ref("");
 
 const loadDashboard = async () => {
   loading.value = true;
-  token.value = sessionStorage.getItem("token");
-
-  if (!token.value) {
-    toast.error("Silahkan Login Kembali . . .");
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    router.push("/CRO/Auth");
-  }
 
   await new Promise((resolve) => setTimeout(resolve, 1000));
 

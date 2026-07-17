@@ -1,13 +1,14 @@
 <script setup>
 import { ref } from "vue";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 import swal from "../../components/Swal/swal";
 
-const router = useRoute();
+const route = useRoute();
+const router = useRouter();
 const toast = useToast();
 
-const activeItem = ref(router.path);
+const activeItem = ref(route.path);
 const openMenus = ref([]);
 
 const setActive = (item) => {
@@ -74,13 +75,13 @@ const handleLogout = async () => {
   <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
     <!-- Brand Logo & Header -->
     <div
-      class="app-brand demo d-flex align-items-center justify-content-between"
+      class="app-brand demo d-flex align-items-center justify-content-center"
     >
       <a
         href="/CRO/Dashboard"
-        class="app-brand-link d-flex align-items-center text-decoration-none"
+        class="app-brand-link d-flex align-items-center justify-content-center text-decoration-none"
       >
-        <div class="bgi-logo-wrapper me-2">
+        <div class="bgi-logo-wrapper">
           <img
             src="/assets/img/logo/logo_bgi.png"
             alt="BGI Logo"
@@ -98,6 +99,9 @@ const handleLogout = async () => {
         <i class="bx bx-chevron-left bx-sm align-middle"></i>
       </a>
     </div>
+
+    <!-- Divider Line under the logo -->
+    <div class="bgi-brand-divider"></div>
 
     <div class="menu-inner-shadow"></div>
 
@@ -206,53 +210,4 @@ const handleLogout = async () => {
   </aside>
 </template>
 
-<style scoped>
-.sticky-bottom {
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
-  margin-top: auto !important;
-  background: linear-gradient(0deg, #161a23 75%, rgba(22, 26, 35, 0) 100%);
-  padding-top: 1rem !important;
-}
-
-.bgi-sidebar-user-card {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
-  padding: 1rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(10px);
-  transition: all 0.25s ease;
-}
-
-.bgi-sidebar-user-card:hover {
-  border-color: rgba(255, 158, 27, 0.45);
-  box-shadow:
-    0 12px 30px rgba(0, 0, 0, 0.45),
-    0 0 15px rgba(255, 158, 27, 0.15);
-}
-
-.bgi-logout-btn {
-  background: linear-gradient(135deg, #ea5455 0%, #bd2130 100%);
-  border: none;
-  color: #ffffff;
-  font-weight: 600;
-  font-size: 0.84rem;
-  padding: 0.55rem 1rem;
-  border-radius: 10px;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(234, 84, 85, 0.35);
-}
-
-.bgi-logout-btn:hover {
-  background: linear-gradient(135deg, #dc3545 0%, #a71d2a 100%);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(234, 84, 85, 0.55);
-  color: #ffffff;
-}
-</style>
+<style scoped></style>
