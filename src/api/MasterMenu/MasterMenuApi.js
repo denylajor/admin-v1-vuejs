@@ -5,22 +5,27 @@ export const getAllMasterMenu = async () => {
   return response.data;
 };
 
+export const getParentMenu = async () => {
+  const response = await api.get(`/MasterMenu/getParentMenu`);
+  return response.data;
+};
+
 export const getMasterMenuById = async (id) => {
-  const response = await api.get(`/MasterMenu/${id}`);
+  const response = await api.get(`/MasterMenu/getMenuById/${id}`);
   return response.data;
 };
 
 export const createMasterMenu = async (data) => {
-  const response = await api.post("/MasterMenu", data);
+  const response = await api.post("/MasterMenu/addMenu", data);
   return response.data;
 };
 
 export const updateMasterMenu = async (id, data) => {
-  const response = await api.put(`/MasterMenu/${id}`, data);
+  const response = await api.patch(`/MasterMenu/updateMenu/${id}`, data);
   return response.data;
 };
 
 export const deleteMasterMenu = async (id) => {
-  const response = await api.delete(`/MasterMenu/${id}`);
+  const response = await api.delete(`/MasterMenu/deleteMenu/${id}`);
   return response.data;
 };

@@ -54,22 +54,45 @@ export const MasterMenuDatatable = () => {
       className: "text-center",
 
       render(data, type, row) {
+        // <button
+        //       type="button"
+        //       class="btn table-action-btn action-btn-view btn-view"
+        //       data-id="${row.id_menu}"
+        //       title="Lihat Detail Menu"
+        //       aria-label="Detail Menu">
+        //       <span class="action-shimmer"></span>
+        //       <i class="bx bx-show"></i>
+        //     </button>
+
+        //     <button
+        //       type="button"
+        //       class="btn table-action-btn action-btn-approve btn-approve"
+        //       data-id="${row.id_menu}"
+        //       title="Setujui Menu"
+        //       aria-label="Setujui Menu">
+        //       <span class="action-shimmer"></span>
+        //       <i class="bx bx-check-circle"></i>
+        //     </button>
         return `
-          <div class="d-flex justify-content-center align-items-center gap-2">
+          <div class="table-actions-group">
             <button
-              class="btn btn-sm btn-edit d-inline-flex align-items-center justify-content-center"
-              style="width: 34px; height: 34px; border-radius: 8px; background: rgba(255, 158, 27, 0.15); color: #e68a00; border: 1px solid rgba(255, 158, 27, 0.35); transition: all 0.2s;"
+              type="button"
+              class="btn table-action-btn action-btn-edit btn-edit"
               data-id="${row.id_menu}"
-              title="Edit Menu">
-              <i class="bx bx-edit fs-5"></i>
+              title="Edit Data Menu"
+              aria-label="Edit Menu">
+              <span class="action-shimmer"></span>
+              <i class="bx bx-edit-alt"></i>
             </button>
 
             <button
-              class="btn btn-sm btn-delete d-inline-flex align-items-center justify-content-center"
-              style="width: 34px; height: 34px; border-radius: 8px; background: rgba(234, 84, 85, 0.12); color: #ea5455; border: 1px solid rgba(234, 84, 85, 0.3); transition: all 0.2s;"
+              type="button"
+              class="btn table-action-btn action-btn-delete btn-delete"
               data-id="${row.id_menu}"
-              title="Hapus Menu">
-              <i class="bx bx-trash fs-5"></i>
+              title="Hapus Data Menu"
+              aria-label="Hapus Menu">
+              <span class="action-shimmer"></span>
+              <i class="bx bx-trash"></i>
             </button>
           </div>
         `;

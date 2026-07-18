@@ -3,11 +3,17 @@ import { ref } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 import swal from "../../components/Swal/swal";
+import {
+  clearSessionUser,
+  useSessionUser,
+} from "../../composables/useSessionUser.js";
 
 const route = useRoute();
 const router = useRouter();
 const toast = useToast();
+const user = useSessionUser();
 
+console.log(user.value);
 const activeItem = ref(route.path);
 const openMenus = ref([]);
 
@@ -63,9 +69,9 @@ const handleLogout = async () => {
   });
 
   if (result.isConfirmed) {
-    sessionStorage.removeItem("token");
-    await new Promise((resolve) => setTimeout(resolve, 1000));
+    clearSessionUser();
     toast.success("Logout Berhasil! Sampai jumpa . . .");
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     router.push("/CRO/Auth");
   }
 };
@@ -185,13 +191,19 @@ const handleLogout = async () => {
                 class="mb-0 fw-bold text-white text-truncate"
                 style="font-size: 0.94rem"
               >
-                Deni Lazor
+                {{ user.nama_lengkap }}
               </h6>
               <span
                 class="text-warning fw-semibold text-truncate d-flex align-items-center"
                 style="font-size: 0.75rem"
               >
-                <i class="bx bx-shield-quarter me-1"></i>Lead CRO Executive
+                <i class="bx bxs-user me-1"></i>{{ user.nama_jabatan }}
+              </span>
+              <span
+                class="text-warning fw-semibold text-truncate d-flex align-items-center"
+                style="font-size: 0.75rem"
+              >
+                <i class="bx bxs-building me-1"></i>{{ user.nama_unitkerja }}
               </span>
             </div>
           </div>

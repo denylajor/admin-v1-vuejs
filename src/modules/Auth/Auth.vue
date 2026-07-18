@@ -3,7 +3,9 @@ import { ref, reactive } from "vue";
 import { useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 import { ValidationAuth } from "./components/ValidationAuth";
+import { login } from "../../api/Auth/AuthApi.js";
 import ButtonLoading from "../../components/Button/ButtonLoading.vue";
+import { setSessionUser, setToken } from "../../composables/useSessionUser.js";
 
 const router = useRouter();
 const toast = useToast();
@@ -24,7 +26,6 @@ const showPassword = ref(false);
 const isLoading = ref(false);
 
 const handleLogin = async () => {
-  console.log("xxxx");
   const validateForm = ValidationAuth(form, errors, errorMessage);
 
   if (!validateForm) return;
@@ -33,18 +34,12 @@ const handleLogin = async () => {
   errorMessage.value = "";
 
   try {
-    // Simulasi penundaan autentikasi jaringan
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-
-    // Kredensial verifikasi (Bisa juga langsung berhasil untuk kemudahan demo)
-    if (form.username !== "" && form.password !== "") {
-      // const token = respoonse.data.data;
-      sessionStorage.setItem("token", "xxxx");
-      toast.success("Login Berhasil! Selamat datang di CRO.");
-      router.push("/CRO/Dashboard");
-    } else {
-      errorMessage.value = "Kredensial yang Anda masukkan tidak valid.";
-    }
+    const responseLogin = await login(form.username, form.password);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    setToken(responseLogin.data.token);
+    setSessionUser(responseLogin.data.user);
+    toast.success("Login Berhasil! Selamat datang di CRO.");
+    router.push("/CRO/Dashboard");
   } catch (err) {
     errorMessage.value = "Terjadi kesalahan koneksi server. Silakan coba lagi.";
   } finally {
