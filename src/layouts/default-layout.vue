@@ -4,11 +4,14 @@ import "datatables.net-bs5";
 import "datatables.net-buttons-bs5";
 import "datatables.net-bs5/css/dataTables.bootstrap5.min.css";
 import "datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css";
+import "vue-multiselect/dist/vue-multiselect.css";
+import "vue-toastification/dist/index.css";
 
 import { useRoute } from "vue-router";
 import Aside from "./aside/aside.vue";
 import Navbar from "./navbar/navbar.vue";
 import Footer from "./footer/footer.vue";
+const route = useRoute();
 
 const closeSidebar = () => {
   const wrapper = document.querySelector(".layout-wrapper");
@@ -19,8 +22,6 @@ const closeSidebar = () => {
   html?.classList.remove("layout-menu-expanded");
   body?.classList.remove("layout-menu-expanded");
 };
-
-const route = useRoute();
 </script>
 
 <template>

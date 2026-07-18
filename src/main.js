@@ -2,16 +2,15 @@ import { createApp } from "vue";
 
 import App from "./App.vue";
 import router from "./router/index.js";
-const Toast = () => import("vue-toastification");
+import Toast from "vue-toastification";
+
 const ModernLoading = () => import("./components/Loading/ModernLoading.vue");
 const ButtonLoading = () => import("./components/Button/ButtonLoading.vue");
 
 const app = createApp(App);
 
 app.component("ModernLoading", ModernLoading);
-app.component("BaseLoading", ModernLoading);
 app.component("ButtonLoading", ButtonLoading);
-app.component("ModernButton", ButtonLoading);
 
 app
   .use(router)

@@ -31,7 +31,7 @@ onMounted(() => {
   <ModernLoading
     v-if="loading"
     variant="spinner"
-    text="Memuat Master Menu..."
+    text="Memuat Dashboard..."
     subtext="Mohon tunggu sebentar, data menu sedang dipersiapkan dari server"
     icon="bx bx-menu-alt-left"
   />

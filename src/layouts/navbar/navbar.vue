@@ -1,8 +1,9 @@
 <script setup>
 import { ref, computed } from "vue";
+import { useSessionUser } from "../../composables/useSessionUser";
 
-const userName = ref("Deni Lazor");
 const unreadAlerts = ref(3);
+const user = useSessionUser();
 
 const greeting = computed(() => {
   const hour = new Date().getHours();
@@ -59,11 +60,11 @@ const toggleSidebar = () => {
             <div class="d-flex flex-column">
               <span class="text-white fw-bold fs-6 mb-0">
                 {{ greeting }},
-                <span class="text-warning">{{ userName }}</span> 👋
+                <span class="text-warning">{{ user.nama_lengkap }}</span> 👋
               </span>
-              <small class="text-white-50" style="font-size: 0.75rem">
+              <!-- <small class="text-white-50" style="font-size: 0.75rem">
                 Portal Risk Management & Early Warning System (CRO)
-              </small>
+              </small> -->
             </div>
           </div>
         </div>
@@ -175,8 +176,8 @@ const toggleSidebar = () => {
                 class="bgi-user-avatar"
               />
               <div class="d-none d-sm-flex flex-column text-start me-1">
-                <span class="bgi-user-name">Deni Lazor</span>
-                <span class="bgi-user-role">Lead CRO</span>
+                <span class="bgi-user-name">{{ user.nama_lengkap }}</span>
+                <span class="bgi-user-role">{{ user.nama_jabatan }}</span>
               </div>
               <i
                 class="bx bx-chevron-down text-white-50 fs-6 d-none d-sm-inline"

@@ -3,6 +3,7 @@ import Auth from "../modules/Auth/Auth.vue";
 import DefaultLayout from "../layouts/default-layout.vue";
 import Dashboard from "../modules/Dashboard/Dashboard.vue";
 import MasterData from "../modules/MasterData/MasterData.vue";
+import { useToken } from "../composables/useSessionUser.js";
 
 const routes = [
   {
@@ -44,18 +45,18 @@ const router = createRouter({
   routes,
 });
 
-router.beforeEach((to, from, next) => {
-  const token = sessionStorage.getItem("token");
+router.beforeEach((to, from) => {
+  const token = useToken().value;
 
   if (to.meta.requiresAuth && !token) {
-    return next("/CRO/Auth");
+    return "/CRO/Auth";
   }
 
   if (to.meta.guest && token) {
-    return next("/CRO/Dashboard");
+    return "/CRO/Dashboard";
   }
 
-  next();
+  return true;
 });
 
 export default router;
