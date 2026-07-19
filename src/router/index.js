@@ -2,7 +2,8 @@ import { createRouter, createWebHistory } from "vue-router";
 import Auth from "../modules/Auth/Auth.vue";
 import DefaultLayout from "../layouts/default-layout.vue";
 import Dashboard from "../modules/Dashboard/Dashboard.vue";
-import MasterData from "../modules/MasterData/MasterData.vue";
+import MasterMenu from "../modules/MasterMenu/MasterMenu.vue";
+import NotFound from "../modules/NotFound/NotFound.vue";
 import { useToken } from "../composables/useSessionUser.js";
 
 const routes = [
@@ -32,11 +33,16 @@ const routes = [
         component: Dashboard,
       },
       {
-        path: "MasterData",
-        name: "MasterData",
-        component: MasterData,
+        path: "MasterMenu",
+        name: "MasterMenu",
+        component: MasterMenu,
       },
     ],
+  },
+  {
+    path: "/:pathMatch(.*)*",
+    name: "NotFound",
+    component: NotFound,
   },
 ];
 

@@ -1,7 +1,8 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
+import { getPermissionMenu } from "../../api/PermissionMenu/PermissionMenu";
 import swal from "../../components/Swal/swal";
 import {
   clearSessionUser,
@@ -12,17 +13,35 @@ const route = useRoute();
 const router = useRouter();
 const toast = useToast();
 const user = useSessionUser();
-
-console.log(user.value);
 const activeItem = ref(route.path);
 const openMenus = ref([]);
 
-const setActive = (item) => {
+const parentMenu = ref([]);
+
+const loadMenu = async () => {
+  const response = await getPermissionMenu(user.value.id_jabatan);
+
+  parentMenu.value = response.data.filter((menu) => menu.url_menu === "#");
+
+  activeItem.value = route.path;
+
+  parentMenu.value.forEach((parent) => {
+    if (parent.children?.some((child) => child.url_menu === route.path)) {
+      if (!openMenus.value.includes(parent.id_menu)) {
+        openMenus.value.push(parent.id_menu);
+      }
+    }
+  });
+};
+
+const setActive = (item, parentId) => {
   activeItem.value = item;
-  if (item.startsWith("Master") && !openMenus.value.includes("MasterMenu")) {
-    openMenus.value.push("MasterMenu");
+
+  if (!openMenus.value.includes(parentId)) {
+    openMenus.value.push(parentId);
   }
-  if (typeof window !== "undefined" && window.innerWidth < 1200) {
+
+  if (window.innerWidth < 1200) {
     closeMobileSidebar();
   }
 };
@@ -45,7 +64,6 @@ const toggleSubmenu = (menuKey) => {
 };
 
 const isOpen = (menuKey) => {
-  console.log(menuKey);
   return openMenus.value.includes(menuKey);
 };
 
@@ -57,6 +75,23 @@ const toggleSidebarCollapse = () => {
     html.classList.add("layout-menu-collapsed");
   }
 };
+
+watch(
+  () => route.path,
+  (newPath) => {
+    activeItem.value = newPath;
+
+    // Buka parent yang memiliki child sesuai route
+    parentMenu.value.forEach((parent) => {
+      if (parent.children?.some((child) => child.url_menu === newPath)) {
+        if (!openMenus.value.includes(parent.id_menu)) {
+          openMenus.value.push(parent.id_menu);
+        }
+      }
+    });
+  },
+  { immediate: true },
+);
 
 const handleLogout = async () => {
   const result = await swal.fire({
@@ -75,6 +110,10 @@ const handleLogout = async () => {
     router.push("/CRO/Auth");
   }
 };
+
+onMounted(() => {
+  loadMenu();
+});
 </script>
 
 <template>
@@ -139,6 +178,42 @@ const handleLogout = async () => {
       </li>
 
       <li
+        v-for="pMenu in parentMenu"
+        :key="pMenu.id_menu"
+        class="menu-item"
+        :class="{ open: isOpen(pMenu.id_menu) }"
+      >
+        <a
+          href="javascript:void(0)"
+          class="menu-link d-flex justify-content-between align-items-center pe-3"
+          @click.prevent="toggleSubmenu(pMenu.id_menu)"
+        >
+          <div class="d-flex align-items-center">
+            <i class="menu-icon tf-icons bx bx-folder"></i>
+            <div>{{ pMenu.nama_menu }}</div>
+          </div>
+          <i class="bx fs-5" :class="isOpen(pMenu.id_menu) ? 'bx-chevron-down' : 'bx-chevron-right'"></i>
+        </a>
+
+        <ul class="menu-sub">
+          <li
+            v-for="cMenu in pMenu.children"
+            :key="cMenu.id_menu"
+            class="menu-item"
+            :class="{ active: activeItem === cMenu.url_menu }"
+          >
+            <RouterLink
+              :to="cMenu.url_menu"
+              class="menu-link"
+              @click="setActive(cMenu.url_menu, pMenu.id_menu)"
+            >
+              <div>{{ cMenu.nama_menu }}</div>
+            </RouterLink>
+          </li>
+        </ul>
+      </li>
+
+      <!-- <li
         class="menu-item"
         :class="{
           open: isOpen('MasterMenu'),
@@ -165,9 +240,23 @@ const handleLogout = async () => {
             >
               <div>Master Data</div>
             </RouterLink>
+            <RouterLink
+              to="/CRO/MasterData"
+              @click.stop="setActive('/CRO/MasterData')"
+              class="menu-link"
+            >
+              <div>Master Data</div>
+            </RouterLink>
+            <RouterLink
+              to="/CRO/MasterData"
+              @click.stop="setActive('/CRO/MasterData')"
+              class="menu-link"
+            >
+              <div>Master Data</div>
+            </RouterLink>
           </li>
         </ul>
-      </li>
+      </li> -->
 
       <!-- User Profile & Logout Bottom Fixed Card -->
       <li class="list-unstyled mt-auto pt-3 pb-2 px-2 sticky-bottom">

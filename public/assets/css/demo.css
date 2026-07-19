@@ -292,7 +292,7 @@
 
 .bg-menu-theme .menu-sub > .menu-item > .menu-link {
   padding: 0.6rem 0.6rem 0.6rem 2.05rem !important;
-  margin: 0.15rem 0.2rem !important;
+  margin: 0.15rem 1rem !important;
   border-radius: 6px !important;
   position: relative !important;
   display: flex !important;
