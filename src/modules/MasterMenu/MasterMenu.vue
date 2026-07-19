@@ -11,7 +11,7 @@ import {
   deleteMasterMenu,
   getMasterMenuById,
   updateMasterMenu,
-} from "../../api/MasterMenu/MasterMenuApi";
+} from "../../api/MasterMenu/MasterMenuApi.js";
 import { MasterMenuDatatable } from "./components/MasterMenuDatatable.js";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import Modal from "../../components/Modal/Modal.vue";
