@@ -3,6 +3,8 @@ import Auth from "../modules/Auth/Auth.vue";
 import DefaultLayout from "../layouts/default-layout.vue";
 import Dashboard from "../modules/Dashboard/Dashboard.vue";
 import MasterMenu from "../modules/MasterMenu/MasterMenu.vue";
+import MasterUnitKerja from "../modules/MasterUnitKerja/MasterUnitKerja.vue";
+import MasterDivisi from "../modules/MasterDivisi/MasterDivisi.vue";
 import NotFound from "../modules/NotFound/NotFound.vue";
 import { useToken } from "../composables/useSessionUser.js";
 
@@ -36,6 +38,16 @@ const routes = [
         path: "MasterMenu",
         name: "MasterMenu",
         component: MasterMenu,
+      },
+      {
+        path: "MasterUnitKerja",
+        name: "MasterUnitKerja",
+        component: MasterUnitKerja,
+      },
+      {
+        path: "MasterDivisi",
+        name: "MasterDivisi",
+        component: MasterDivisi,
       },
     ],
   },

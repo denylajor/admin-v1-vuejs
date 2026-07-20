@@ -67,14 +67,14 @@ const isOpen = (menuKey) => {
   return openMenus.value.includes(menuKey);
 };
 
-const toggleSidebarCollapse = () => {
-  const html = document.documentElement;
-  if (html.classList.contains("layout-menu-collapsed")) {
-    html.classList.remove("layout-menu-collapsed");
-  } else {
-    html.classList.add("layout-menu-collapsed");
-  }
-};
+// const toggleSidebarCollapse = () => {
+//   const html = document.documentElement;
+//   if (html.classList.contains("layout-menu-collapsed")) {
+//     html.classList.remove("layout-menu-collapsed");
+//   } else {
+//     html.classList.add("layout-menu-collapsed");
+//   }
+// };
 
 watch(
   () => route.path,
@@ -192,7 +192,12 @@ onMounted(() => {
             <i class="menu-icon tf-icons bx bx-folder"></i>
             <div>{{ pMenu.nama_menu }}</div>
           </div>
-          <i class="bx fs-5" :class="isOpen(pMenu.id_menu) ? 'bx-chevron-down' : 'bx-chevron-right'"></i>
+          <i
+            class="bx fs-5"
+            :class="
+              isOpen(pMenu.id_menu) ? 'bx-chevron-down' : 'bx-chevron-right'
+            "
+          ></i>
         </a>
 
         <ul class="menu-sub">

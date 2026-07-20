@@ -36,7 +36,6 @@ const closeSidebar = () => {
 
         <div class="content-wrapper">
           <div class="container-fluid flex-grow-1 container-p-y">
-            <h4 class="fw-bold py-0 mb-2"></h4>
             <!-- HALAMAN BERUBAH DISINI -->
             <RouterView />
           </div>
