@@ -51,7 +51,6 @@ const loadMenu = async () => {
 };
 
 const openModal = () => {
-  console.log("Tambah Data");
   modalMenu.value.show();
 };
 
@@ -74,9 +73,7 @@ const onEdit = async (id) => {
         nama_menu: responseMasterMenu.data.parent_menu,
       },
     ];
-    console.log(responseMasterMenu);
   } catch (err) {
-    console.error(err);
     toast.error("Data gagal diambil");
   }
 };
@@ -97,11 +94,9 @@ const onDelete = async (id) => {
       toast.success(responseDelete.responseMessage);
     }
   } catch (err) {
-    console.error(err);
     toast.error("Data gagal disimpan");
   } finally {
     refreshData();
-    loading.value = false;
   }
 };
 
@@ -146,7 +141,6 @@ const handleSubmit = async () => {
     }
     toast.success(responseMenu.responseMessage);
   } catch (err) {
-    console.error(err);
     toast.error("Data gagal disimpan");
   } finally {
     refreshData();
@@ -164,7 +158,12 @@ onMounted(() => {
 </script>
 
 <template>
-  <Modal :id="'modalMenu'" ref="modalMenu" title="Tambah Master Menu" size="lg">
+  <Modal
+    :id="'modalMenu'"
+    ref="modalMenu"
+    title="Tambah/Edit Master Menu"
+    size="lg"
+  >
     <form
       id="formMasterMenu"
       ref="formMasterMenu"
@@ -282,9 +281,9 @@ onMounted(() => {
         </span>
         <div>
           <h5 class="mb-0 fw-bold text-dark">List Master Menu</h5>
-          <small class="text-muted"
+          <!-- <small class="text-muted"
             >Kelola struktur navigasi dan hak akses menu portal</small
-          >
+          > -->
         </div>
       </div>
       <span
