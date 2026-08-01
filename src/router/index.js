@@ -5,6 +5,7 @@ import Dashboard from "../modules/Dashboard/Dashboard.vue";
 import MasterMenu from "../modules/MasterMenu/MasterMenu.vue";
 import MasterUnitKerja from "../modules/MasterUnitKerja/MasterUnitKerja.vue";
 import MasterDivisi from "../modules/MasterDivisi/MasterDivisi.vue";
+import PermissionUser from "../modules/PermissionUser/PermissionUser.vue";
 import NotFound from "../modules/NotFound/NotFound.vue";
 import { useToken } from "../composables/useSessionUser.js";
 
@@ -48,6 +49,11 @@ const routes = [
         path: "MasterDivisi",
         name: "MasterDivisi",
         component: MasterDivisi,
+      },
+      {
+        path: "PermissionUser",
+        name: "PermissionUser",
+        component: PermissionUser,
       },
     ],
   },
