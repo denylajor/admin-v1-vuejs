@@ -16,7 +16,7 @@ const refreshData = () => {
 <template>
   <ModernLoading
     v-if="loading"
-    variant="spinner"
+    variant="table-skeleton"
     text="Loading Permission User..."
     subtext="Mohon tunggu sebentar, data menu sedang dipersiapkan dari server"
     icon="bx bx-menu-alt-left"

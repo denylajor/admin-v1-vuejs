@@ -12,6 +12,7 @@ import {
   getMasterMenuById,
   updateMasterMenu,
 } from "../../api/MasterMenu/MasterMenuApi.js";
+import { MasterMenuService } from "../../service/MasterMenu/MasterMenuService.js";
 import { MasterMenuDatatable } from "./components/MasterMenuDatatable.js";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import Modal from "../../components/Modal/Modal.vue";
@@ -33,16 +34,10 @@ const loadMenu = async () => {
 
   await new Promise((resolve) => setTimeout(resolve, 1000));
   try {
-    const responseMasterMenu = await getAllMasterMenu();
-    const respnsoneParent = await getParentMenu();
-    dataMasterMenu.value = responseMasterMenu.data;
-    parentMenu.value = [
-      {
-        id_menu: 0,
-        nama_menu: "-",
-      },
-      ...respnsoneParent.data,
-    ];
+    const response = await MasterMenuService.loadDataMasterMenu();
+
+    dataMasterMenu.value = response.dataMasterMenu;
+    parentMenu.value = response.parentMenu;
   } catch (err) {
     toast.error("Data gagal diambil");
   } finally {
@@ -60,19 +55,16 @@ const closeModal = () => {
 
 const onEdit = async (id) => {
   try {
-    const responseMasterMenu = await getMasterMenuById(id);
+    const response = await MasterMenuService.getEditData(id);
+    console.log(response.id_menu);
+
     openModal();
-    formMasterMenu.value.idMenu.value = responseMasterMenu.data.id_menu;
-    formMasterMenu.value.namaMenu.value = responseMasterMenu.data.nama_menu;
-    formMasterMenu.value.urlMenu.value = responseMasterMenu.data.url_menu;
-    formMasterMenu.value.sortOrder.value = responseMasterMenu.data.sort_order;
-    formMasterMenu.value.showMenu.value = responseMasterMenu.data.show_menu;
-    selectedParent.value = [
-      {
-        id_menu: responseMasterMenu.data.parent_id,
-        nama_menu: responseMasterMenu.data.parent_menu,
-      },
-    ];
+    formMasterMenu.value.idMenu.value = response.idMenu;
+    formMasterMenu.value.namaMenu.value = response.namaMenu;
+    formMasterMenu.value.urlMenu.value = response.urlMenu;
+    formMasterMenu.value.sortOrder.value = response.sortOrder;
+    formMasterMenu.value.showMenu.value = response.showMenu;
+    selectedParent.value = response.parentMenu;
   } catch (err) {
     toast.error("Data gagal diambil");
   }
@@ -81,22 +73,28 @@ const onEdit = async (id) => {
 const onDelete = async (id) => {
   const result = await swal.fire({
     title: "Hapus Data Ini?",
-    text: "Apakah anda yakin ingin menghapus data ini ?",
+    text: "Apakah anda yakin ingin menghapus data ini?",
     icon: "warning",
     showCancelButton: true,
     confirmButtonText: "Ya, Hapus",
     cancelButtonText: "Batal",
   });
 
+  if (!result.isConfirmed) {
+    return;
+  }
   try {
-    if (result.isConfirmed) {
-      const responseDelete = await deleteMasterMenu(id);
-      toast.success(responseDelete.responseMessage);
+    const response = await MasterMenuService.deleteData(id);
+
+    if (response) {
+      loading.value = true;
+      toast.success(response.responseMessage);
+      refreshData();
     }
   } catch (err) {
-    toast.error("Data gagal disimpan");
+    toast.error("Data gagal dihapus");
   } finally {
-    refreshData();
+    loading.value = false;
   }
 };
 
@@ -110,41 +108,36 @@ const onApprove = (id) => {
 
 const handleSubmit = async () => {
   closeModal();
+
   try {
     loading.value = true;
+
     const formData = new FormData(formMasterMenu.value);
 
     const idMenu = formData.get("idMenu");
-    let responseMenu;
+
+    const data = {
+      namaMenu: formData.get("namaMenu"),
+      urlMenu: formData.get("urlMenu"),
+      sortMenu: formData.get("sortOrder"),
+      parentMenu: selectedParent.value?.id_menu ?? 0,
+      showMenu: formData.get("showMenu"),
+    };
 
     if (idMenu) {
-      const data = {
-        namaMenu: formData.get("namaMenu"),
-        urlMenu: formData.get("urlMenu"),
-        sortMenu: formData.get("sortOrder"),
-        parentMenu: selectedParent.value?.id_menu ?? 0,
-        showMenu: formData.get("showMenu"),
-        updatedBy: user.value.nama_lengkap,
-      };
-      responseMenu = await updateMasterMenu(idMenu, data);
+      data.updatedBy = user.value.nama_lengkap;
     } else {
-      const data = {
-        namaMenu: formData.get("namaMenu"),
-        urlMenu: formData.get("urlMenu"),
-        sortMenu: formData.get("sortOrder"),
-        parentMenu: selectedParent.value?.id_menu ?? 0,
-        showMenu: formData.get("showMenu"),
-        createdBy: user.value.nama_lengkap,
-        createdAt: new Date().toISOString().slice(0, 19).replace("T", " "),
-      };
-      responseMenu = await createMasterMenu(data);
+      data.createdBy = user.value.nama_lengkap;
     }
-    toast.success(responseMenu.responseMessage);
+
+    const response = await MasterMenuService.submitAddorEdit(idMenu, data);
+
+    toast.success(response.responseMessage);
   } catch (err) {
     toast.error("Data gagal disimpan");
   } finally {
-    refreshData();
     loading.value = false;
+    refreshData();
   }
 };
 
@@ -258,7 +251,7 @@ onMounted(() => {
 
   <ModernLoading
     v-if="loading"
-    variant="spinner"
+    variant="table-skeleton"
     text="Loading Master Menu..."
     subtext="Mohon tunggu sebentar, data menu sedang dipersiapkan dari server"
     icon="bx bx-menu-alt-left"
