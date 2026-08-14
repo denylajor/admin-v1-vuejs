@@ -30,7 +30,7 @@ onMounted(() => {
 <template>
   <ModernLoading
     v-if="loading"
-    variant="spinner"
+    variant="card-skeleton"
     text="Memuat Dashboard..."
     subtext="Mohon tunggu sebentar, data menu sedang dipersiapkan dari server"
     icon="bx bx-menu-alt-left"

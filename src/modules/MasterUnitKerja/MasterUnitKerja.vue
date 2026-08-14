@@ -220,7 +220,7 @@ onMounted(() => {
 
   <ModernLoading
     v-if="loading"
-    variant="spinner"
+    variant="table-skeleton"
     text="Loading Master Unit Kerja..."
     subtext="Mohon tunggu sebentar, data menu sedang dipersiapkan dari server"
     icon="bx bx-menu-alt-left"
