@@ -4,13 +4,31 @@ import { useToast } from "vue-toastification";
 import DataTable from "../../components/DataTable/DataTable.vue";
 import ModernLoading from "../../components/Loading/ModernLoading.vue";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
+import { MasterUserService } from "../../service/MasterUser/MasterUserService.js";
+import { MasterUserDatatable } from "./components/MasterUserDatatables.js";
 
 const loading = ref(false);
-const dataUser = ref([]);
+const toast = useToast();
+const dataMasterUser = ref([]);
+const columns = MasterUserDatatable();
 const modalMenu = ref();
 
+const loadMenu = async () => {
+  loading.value = true;
+
+  await new Promise((resolve) => setTimeout(resolve, 1000));
+  try {
+    const response = await MasterUserService.loadDataMasterService();
+    dataMasterUser.value = response;
+  } catch {
+    toast.error("Data gagal diambil");
+  } finally {
+    loading.value = false;
+  }
+};
+
 const refreshData = () => {
-  //   loadMenu();
+  loadMenu();
 };
 
 const openModal = () => {
@@ -20,6 +38,26 @@ const openModal = () => {
 const closeModal = () => {
   modalMenu.value.hide();
 };
+
+const onEdit = () => {
+  console.log("Edit");
+};
+
+const onDelete = () => {
+  console.log("Delete");
+};
+
+const onApprove = () => {
+  console.log("Approve");
+};
+
+const onView = () => {
+  console.log("View");
+};
+
+onMounted(() => {
+  loadMenu();
+});
 </script>
 
 <template>
@@ -52,24 +90,24 @@ const closeModal = () => {
       </div>
       <span
         class="badge bg-light text-dark border px-3 py-1 fw-semibold rounded-pill"
-        >Total: {{ dataUser.length }} User</span
+        >Total: {{ dataMasterUser.length }} User</span
       >
     </div>
 
     <div class="card-body p-4">
       <DataTableToolbar
-        title="Daftar Menu Tersistem"
+        title="Daftar Master User"
         badgeText="CRO Portal"
         :showCreate="true"
-        createText="Tambah User"
+        createText="Tambah User Baru"
         @create="openModal"
         @refresh="refreshData"
       />
 
       <DataTable
-        :data="dataUser"
+        title="Export Data Master User"
+        :data="dataMasterUser"
         :columns="columns"
-        title="Export Data Permission User"
         @edit="onEdit"
         @delete="onDelete"
         @view="onView"
