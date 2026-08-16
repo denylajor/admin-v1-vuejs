@@ -4,14 +4,6 @@ import { useToast } from "vue-toastification";
 import Multiselect from "vue-multiselect";
 import DataTable from "../../components/DataTable/DataTable.vue";
 import ModernLoading from "../../components/Loading/ModernLoading.vue";
-import {
-  getAllMasterMenu,
-  getParentMenu,
-  createMasterMenu,
-  deleteMasterMenu,
-  getMasterMenuById,
-  updateMasterMenu,
-} from "../../api/MasterMenu/MasterMenuApi.js";
 import { MasterMenuService } from "../../service/MasterMenu/MasterMenuService.js";
 import { MasterMenuDatatable } from "./components/MasterMenuDatatable.js";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
@@ -111,11 +103,8 @@ const handleSubmit = async () => {
 
   try {
     loading.value = true;
-
     const formData = new FormData(formMasterMenu.value);
-
     const idMenu = formData.get("idMenu");
-
     const data = {
       namaMenu: formData.get("namaMenu"),
       urlMenu: formData.get("urlMenu"),
