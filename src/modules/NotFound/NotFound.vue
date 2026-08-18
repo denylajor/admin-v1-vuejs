@@ -14,7 +14,7 @@
       />
     </div>
 
-    <RouterLink to="/CRO/Dashboard" class="btn btn-primary mt-3">
+    <RouterLink to="/admin-v1/Dashboard" class="btn btn-primary mt-3">
       Kembali ke Dashboard
     </RouterLink>
   </div>

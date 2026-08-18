@@ -13,10 +13,10 @@
         </div>
         <div>
           <span class="text-white fw-bold d-block" style="font-size: 0.88rem">
-            PT Bringin Gigantara
+            Administrator
           </span>
           <small class="text-white-50" style="font-size: 0.75rem">
-            © 2026 • Cash Replenishment Outsource
+            Copyright © 2026 <code>lzrwashere</code>. All rights reserved.
           </small>
         </div>
       </div>
@@ -24,8 +24,8 @@
       <div
         class="d-flex flex-wrap align-items-center justify-content-center gap-2"
       >
-        <a href="javascript:void(0)" class="bgi-footer-pill">
-          <i class="bx bx-home text-success"></i> CRO v.2
+        <a href="/admin-v1/Dashboard" class="bgi-footer-pill">
+          <i class="bx bx-home text-success"></i>
         </a>
       </div>
     </div>

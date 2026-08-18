@@ -107,7 +107,7 @@ const handleLogout = async () => {
     clearSessionUser();
     toast.success("Logout Berhasil! Sampai jumpa . . .");
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    router.push("/CRO/Auth");
+    router.push("/admin-v1/Auth");
   }
 };
 
@@ -123,7 +123,7 @@ onMounted(() => {
       class="app-brand demo d-flex align-items-center justify-content-center"
     >
       <a
-        href="/CRO/Dashboard"
+        href="/admin-v1/Dashboard"
         class="app-brand-link d-flex align-items-center justify-content-center text-decoration-none"
       >
         <div class="bgi-logo-wrapper">
@@ -153,11 +153,11 @@ onMounted(() => {
     <ul class="menu-inner py-2">
       <li
         class="menu-item"
-        :class="{ active: activeItem === '/CRO/Dashboard' }"
+        :class="{ active: activeItem === '/admin-v1/Dashboard' }"
       >
         <RouterLink
-          to="/CRO/Dashboard"
-          @click="setActive('/CRO/Dashboard')"
+          to="/admin-v1/Dashboard"
+          @click="setActive('/admin-v1/Dashboard')"
           class="menu-link d-flex justify-content-between align-items-center"
         >
           <div class="d-flex align-items-center">
@@ -222,7 +222,7 @@ onMounted(() => {
         class="menu-item"
         :class="{
           open: isOpen('MasterMenu'),
-          active: activeItem === '/CRO/MasterData',
+          active: activeItem === '/admin-v1/MasterData',
         }"
       >
         <a
@@ -236,25 +236,25 @@ onMounted(() => {
         <ul class="menu-sub">
           <li
             class="menu-item"
-            :class="{ active: activeItem === '/CRO/MasterData' }"
+            :class="{ active: activeItem === '/admin-v1/MasterData' }"
           >
             <RouterLink
-              to="/CRO/MasterData"
-              @click.stop="setActive('/CRO/MasterData')"
+              to="/admin-v1/MasterData"
+              @click.stop="setActive('/admin-v1/MasterData')"
               class="menu-link"
             >
               <div>Master Data</div>
             </RouterLink>
             <RouterLink
-              to="/CRO/MasterData"
-              @click.stop="setActive('/CRO/MasterData')"
+              to="/admin-v1/MasterData"
+              @click.stop="setActive('/admin-v1/MasterData')"
               class="menu-link"
             >
               <div>Master Data</div>
             </RouterLink>
             <RouterLink
-              to="/CRO/MasterData"
-              @click.stop="setActive('/CRO/MasterData')"
+              to="/admin-v1/MasterData"
+              @click.stop="setActive('/admin-v1/MasterData')"
               class="menu-link"
             >
               <div>Master Data</div>

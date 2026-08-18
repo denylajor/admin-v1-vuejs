@@ -75,12 +75,13 @@ const onDelete = async (id) => {
   if (!result.isConfirmed) {
     return;
   }
+
   try {
+    loading.value = true;
     const response = await MasterMenuService.deleteData(id);
 
     if (response) {
-      loading.value = true;
-      toast.success(response.responseMessage);
+      toast.success("Data berhasil dihapus");
       refreshData();
     }
   } catch (err) {
