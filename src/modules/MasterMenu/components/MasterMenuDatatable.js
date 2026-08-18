@@ -1,3 +1,5 @@
+import { ActionButton } from "../../../components/Button/ActionButton";
+
 export const MasterMenuDatatable = () => {
   return [
     {
@@ -54,6 +56,15 @@ export const MasterMenuDatatable = () => {
       className: "text-center",
 
       render(data, type, row) {
+        // ${ActionButton({ id: row.id_menu, icon: "bx bx-show", className: "view", title: "Lihat Detail Menu" })}
+        // ${ActionButton({ id: row.id_menu, icon: "bx bx-check-circle", className: "approve", title: "Approve" })}
+        return `
+          <div class="table-actions-group">
+            ${ActionButton({ id: row.id_menu, icon: "bx bx-edit-alt", className: "edit", title: "Edit Data Menu" })}
+            ${ActionButton({ id: row.id_menu, icon: "bx bx-trash", className: "delete", title: "Hapus Data Menu" })}
+          </div>
+        `;
+
         // <button
         //       type="button"
         //       class="btn table-action-btn action-btn-view btn-view"
@@ -73,29 +84,29 @@ export const MasterMenuDatatable = () => {
         //       <span class="action-shimmer"></span>
         //       <i class="bx bx-check-circle"></i>
         //     </button>
-        return `
-          <div class="table-actions-group">
-            <button
-              type="button"
-              class="btn table-action-btn action-btn-edit btn-edit"
-              data-id="${row.id_menu}"
-              title="Edit Data Menu"
-              aria-label="Edit Menu">
-              <span class="action-shimmer"></span>
-              <i class="bx bx-edit-alt"></i>
-            </button>
+        // return `
+        //   <div class="table-actions-group">
+        //     <button
+        //       type="button"
+        //       class="btn table-action-btn action-btn-edit btn-edit"
+        //       data-id="${row.id_menu}"
+        //       title="Edit Data Menu"
+        //       aria-label="Edit Menu">
+        //       <span class="action-shimmer"></span>
+        //       <i class="bx bx-edit-alt"></i>
+        //     </button>
 
-            <button
-              type="button"
-              class="btn table-action-btn action-btn-delete btn-delete"
-              data-id="${row.id_menu}"
-              title="Hapus Data Menu"
-              aria-label="Hapus Menu">
-              <span class="action-shimmer"></span>
-              <i class="bx bx-trash"></i>
-            </button>
-          </div>
-        `;
+        //     <button
+        //       type="button"
+        //       class="btn table-action-btn action-btn-delete btn-delete"
+        //       data-id="${row.id_menu}"
+        //       title="Hapus Data Menu"
+        //       aria-label="Hapus Menu">
+        //       <span class="action-shimmer"></span>
+        //       <i class="bx bx-trash"></i>
+        //     </button>
+        //   </div>
+        // `;
       },
     },
   ];

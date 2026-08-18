@@ -13,10 +13,10 @@ import MasterUser from "../modules/MasterUser/MasterUser.vue";
 const routes = [
   {
     path: "/",
-    redirect: "/CRO/Dashboard",
+    redirect: "/admin-v1/Dashboard",
   },
   {
-    path: "/CRO/Auth",
+    path: "/admin-v1/Auth",
     name: "Auth",
     component: Auth,
     meta: {
@@ -24,8 +24,8 @@ const routes = [
     },
   },
   {
-    path: "/CRO/",
-    redirect: "/CRO/Dashboard",
+    path: "/admin-v1/",
+    redirect: "/admin-v1/Dashboard",
     component: DefaultLayout,
     meta: {
       requiresAuth: true,
@@ -41,7 +41,7 @@ const routes = [
         name: "MasterMenu",
         component: MasterMenu,
       },
-       {
+      {
         path: "PermissionUser",
         name: "PermissionUser",
         component: PermissionUser,
@@ -61,7 +61,6 @@ const routes = [
         name: "MasterDivisi",
         component: MasterDivisi,
       },
-     
     ],
   },
   {
@@ -80,11 +79,11 @@ router.beforeEach((to, from) => {
   const token = useToken().value;
 
   if (to.meta.requiresAuth && !token) {
-    return "/CRO/Auth";
+    return "/admin-v1/Auth";
   }
 
   if (to.meta.guest && token) {
-    return "/CRO/Dashboard";
+    return "/admin-v1/Dashboard";
   }
 
   return true;

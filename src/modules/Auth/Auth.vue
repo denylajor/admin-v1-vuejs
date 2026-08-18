@@ -35,11 +35,13 @@ const handleLogin = async () => {
 
   try {
     const responseLogin = await login(form.username, form.password);
+    console.log(responseLogin);
+
     await new Promise((resolve) => setTimeout(resolve, 500));
     setToken(responseLogin.data.token);
     setSessionUser(responseLogin.data.user);
-    toast.success("Login Berhasil! Selamat datang di CRO.");
-    router.push("/CRO/Dashboard");
+    toast.success("Login Berhasil! Selamat datang kembali .");
+    router.push("/admin-v1/Dashboard");
   } catch (err) {
     errorMessage.value = "Terjadi kesalahan koneksi server. Silakan coba lagi.";
   } finally {
@@ -48,7 +50,7 @@ const handleLogin = async () => {
 };
 
 const handleForgot = () => {
-  toast.info("Silakan hubungi IT Helpdesk BRI untuk reset kredensial CRO.");
+  toast.info("Silakan hubungi IT Support .");
 };
 </script>
 

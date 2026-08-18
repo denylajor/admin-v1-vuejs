@@ -1,4 +1,6 @@
 import { render } from "vue";
+import { ActionButton } from "../../../components/Button/ActionButton";
+import { CustomButton } from "../../../components/Button/CustomButton";
 
 export const MasterUserDatatable = () => {
   return [
@@ -55,27 +57,28 @@ export const MasterUserDatatable = () => {
       searchable: false,
       className: "text-center",
       render(data, type, row) {
+        const isActiveButton =
+          row.is_active == 1
+            ? CustomButton({
+                id: row.id_user,
+                color: "danger",
+                icon: "bx bxs-user-x",
+                title: "Nonaktifkan User",
+                flag: row.is_active,
+              })
+            : CustomButton({
+                id: row.id_user,
+                color: "success",
+                icon: "bx bxs-user-check",
+                title: "Aktifkan User",
+                flag: row.is_active,
+              });
+
         return `
           <div class="table-actions-group">
-            <button
-              type="button"
-              class="btn table-action-btn action-btn-edit btn-edit"
-              data-id="${row.id_user}"
-              title="Edit Data User"
-              aria-label="Edit User">
-              <span class="action-shimmer"></span>
-              <i class="bx bx-edit-alt"></i>
-            </button>
-
-            <button
-              type="button"
-              class="btn table-action-btn action-btn-delete btn-delete"
-              data-id="${row.id_user}"
-              title="Hapus Data User"
-              aria-label="Hapus User">
-              <span class="action-shimmer"></span>
-              <i class="bx bx-trash"></i>
-            </button>
+            ${ActionButton({ id: row.id_user, icon: "bx bx-edit-alt", className: "edit", title: "Edit Data User" })}
+            ${isActiveButton}
+            ${ActionButton({ id: row.id_user, icon: "bx bx-trash", className: "delete", title: "Hapus Data User" })}
           </div>
         `;
       },

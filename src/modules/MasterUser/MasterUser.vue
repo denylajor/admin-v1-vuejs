@@ -1,17 +1,20 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
 import { useToast } from "vue-toastification";
+import swal from "../../components/Swal/swal.js";
 import DataTable from "../../components/DataTable/DataTable.vue";
 import ModernLoading from "../../components/Loading/ModernLoading.vue";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import { MasterUserService } from "../../service/MasterUser/MasterUserService.js";
 import { MasterUserDatatable } from "./components/MasterUserDatatables.js";
+import { useSessionUser } from "../../composables/useSessionUser.js";
 
 const loading = ref(false);
 const toast = useToast();
 const dataMasterUser = ref([]);
 const columns = MasterUserDatatable();
 const modalMenu = ref();
+const user = useSessionUser();
 
 const loadMenu = async () => {
   loading.value = true;
@@ -53,6 +56,40 @@ const onApprove = () => {
 
 const onView = () => {
   console.log("View");
+};
+
+const customBtn = async (id, flag) => {
+  const text = flag == 1 ? "Non Aktifkan" : "Aktifkan";
+  const result = await swal.fire({
+    title: text + " User Ini?",
+    text: "Apakah anda yakin ingin " + text + " User Ini ?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Ya!",
+    cancelButtonText: "Batal",
+  });
+
+  if (!result.isConfirmed) {
+    return;
+  }
+
+  try {
+    loading.value = true;
+    const data = {
+      flag: flag,
+      updatedBy: user.value.nama_lengkap,
+    };
+    const response = await MasterUserService.isActiveUser(id, flag, data);
+
+    if (response) {
+      toast.success("User berhasil " + text);
+      refreshData();
+    }
+  } catch (err) {
+    toast.success(response.responseMessage);
+  } finally {
+    loading.value = false;
+  }
 };
 
 onMounted(() => {
@@ -112,6 +149,7 @@ onMounted(() => {
         @delete="onDelete"
         @view="onView"
         @approve="onApprove"
+        @custom="customBtn"
       />
     </div>
   </div>

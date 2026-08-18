@@ -1,18 +1,12 @@
 <script setup>
 import { computed } from "vue";
-
 import DataTable from "datatables.net-vue3";
-
 import DataTablesCore from "datatables.net-bs5";
-
 import "datatables.net-bs5/css/dataTables.bootstrap5.min.css";
-
 import "datatables.net-buttons-bs5";
 import "datatables.net-buttons-bs5/css/buttons.bootstrap5.min.css";
-
 import "datatables.net-buttons/js/buttons.html5";
 import "datatables.net-buttons/js/buttons.print";
-
 import JSZip from "jszip";
 import pdfMake from "pdfmake/build/pdfmake";
 import pdfFonts from "pdfmake/build/vfs_fonts";
@@ -40,13 +34,14 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(["edit", "delete", "view", "approve"]);
+const emit = defineEmits(["edit", "delete", "view", "approve", "custom"]);
 
 const handleTableActionClick = (event) => {
   const editBtn = event.target.closest(".btn-edit, .action-btn-edit");
   const deleteBtn = event.target.closest(".btn-delete, .action-btn-delete");
   const viewBtn = event.target.closest(".btn-view, .action-btn-view");
   const approveBtn = event.target.closest(".btn-approve, .action-btn-approve");
+  const customBtn = event.target.closest(".btn-custom, .action-btn-custom");
 
   if (editBtn) {
     const id = editBtn.getAttribute("data-id");
@@ -60,28 +55,25 @@ const handleTableActionClick = (event) => {
   } else if (approveBtn) {
     const id = approveBtn.getAttribute("data-id");
     emit("approve", id, event);
+  } else if (customBtn) {
+    const id = customBtn.getAttribute("data-id");
+    const flag = customBtn.getAttribute("data-flag");
+    emit("custom", id, flag, event);
   }
 };
 
 const options = computed(() => ({
   responsive: true,
   autoWidth: false,
-
   pageLength: 10,
-
   lengthMenu: [
     [10, 25, 50, 100, 500, 1000],
     [10, 25, 50, 100, 500, 1000],
   ],
-
   ordering: true,
-
   searching: true,
-
   paging: true,
-
   info: true,
-
   language: {
     search: "",
     searchPlaceholder: "Cari data dengan cepat...",
@@ -665,5 +657,57 @@ const options = computed(() => ({
 .table-action-btn.action-btn-approve:active {
   transform: translateY(-1px) scale(0.95) !important;
   box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25) !important;
+}
+
+/* ========================================================
+   CUSTOM ACTION BUTTON
+   Warna dapat diatur melalui CSS Variable
+======================================================== */
+
+.table-action-btn.action-btn-custom {
+  background: color-mix(
+    in srgb,
+    var(--custom-color) 12%,
+    transparent
+  ) !important;
+
+  color: var(--custom-color) !important;
+
+  border-color: color-mix(
+    in srgb,
+    var(--custom-color) 30%,
+    transparent
+  ) !important;
+
+  box-shadow: 0 2px 5px color-mix(in srgb, var(--custom-color) 8%, transparent) !important;
+
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.table-action-btn.action-btn-custom:hover {
+  background: linear-gradient(
+    135deg,
+    var(--custom-color) 0%,
+    var(--custom-hover-color) 100%
+  ) !important;
+
+  color: #ffffff !important;
+
+  border-color: var(--custom-color) !important;
+
+  transform: translateY(-3px) scale(1.08) !important;
+
+  box-shadow: 0 6px 16px
+    color-mix(in srgb, var(--custom-color) 40%, transparent) !important;
+}
+
+.table-action-btn.action-btn-custom:hover i {
+  transform: scale(1.2);
+}
+
+.table-action-btn.action-btn-custom:active {
+  transform: translateY(-1px) scale(0.95) !important;
+
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--custom-color) 25%, transparent) !important;
 }
 </style>
