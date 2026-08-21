@@ -8,20 +8,22 @@ import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import { MasterUserService } from "../../service/MasterUser/MasterUserService.js";
 import { MasterUserDatatable } from "./components/MasterUserDatatables.js";
 import { useSessionUser } from "../../composables/useSessionUser.js";
+import Modal from "../../components/Modal/Modal.vue";
 
 const loading = ref(false);
 const toast = useToast();
 const dataMasterUser = ref([]);
 const columns = MasterUserDatatable();
-const modalMenu = ref();
+const modalUser = ref();
+const formMasterUser = ref();
 const user = useSessionUser();
 
 const loadMenu = async () => {
   loading.value = true;
 
-  await new Promise((resolve) => setTimeout(resolve, 1000));
   try {
     const response = await MasterUserService.loadDataMasterService();
+    await new Promise((resolve) => setTimeout(resolve, 1000));
     dataMasterUser.value = response;
   } catch {
     toast.error("Data gagal diambil");
@@ -35,11 +37,12 @@ const refreshData = () => {
 };
 
 const openModal = () => {
-  modalMenu.value.show();
+  modalUser.value.show();
 };
 
 const closeModal = () => {
-  modalMenu.value.hide();
+  modalUser.value.hide();
+  formMasterUser.value.reset();
 };
 
 const onEdit = () => {
@@ -98,10 +101,44 @@ onMounted(() => {
 </script>
 
 <template>
+  <Modal
+    :id="'modalUser'"
+    ref="modalUser"
+    title="Tambah/Edit Master User"
+    size="lg"
+  >
+    <form
+      id="formMasterUser"
+      ref="formMasterUser"
+      @submit.prevent="handleSubmit"
+    >
+      <input type="text" name="idUser" id="idUser" hidden />
+      <div class="mb-3">
+        <label>Nama User</label>
+        <input
+          type="text"
+          class="form-control"
+          name="namaUser"
+          id="namaUser"
+          placeholder="Masukkan Nama User"
+          autocomplete="off"
+          required
+        />
+      </div>
+    </form>
+
+    <template #footer>
+      <button class="btn btn-danger" @click="closeModal">Batal</button>
+      <button type="submit" form="formMasterUser" class="btn btn-primary">
+        Simpan
+      </button>
+    </template>
+  </Modal>
+
   <ModernLoading
     v-if="loading"
     variant="table-skeleton"
-    text="Loading Permission User..."
+    text="Loading Master User..."
     subtext="Mohon tunggu sebentar, data menu sedang dipersiapkan dari server"
     icon="bx bx-menu-alt-left"
   />
@@ -134,7 +171,7 @@ onMounted(() => {
     <div class="card-body p-4">
       <DataTableToolbar
         title="Daftar Master User"
-        badgeText="CRO Portal"
+        badgeText="Admin Portal"
         :showCreate="true"
         createText="Tambah User Baru"
         @create="openModal"

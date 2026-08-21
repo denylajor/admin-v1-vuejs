@@ -9,6 +9,7 @@ import PermissionUser from "../modules/PermissionUser/PermissionUser.vue";
 import NotFound from "../modules/NotFound/NotFound.vue";
 import { useToken } from "../composables/useSessionUser.js";
 import MasterUser from "../modules/MasterUser/MasterUser.vue";
+import Groupuker from "../modules/Groupuker/Groupuker.vue";
 
 const routes = [
   {
@@ -35,6 +36,11 @@ const routes = [
         path: "Dashboard",
         name: "Dashboard",
         component: Dashboard,
+      },
+      {
+        path: "MasterGroupUnitkerja",
+        name: "MasterGroupUnitkerja",
+        component: Groupuker,
       },
       {
         path: "MasterMenu",

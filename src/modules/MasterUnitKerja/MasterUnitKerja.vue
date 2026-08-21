@@ -16,6 +16,7 @@ import Modal from "../../components/Modal/Modal.vue";
 import Multiselect from "vue-multiselect";
 import swal from "../../components/Swal/swal.js";
 import { useSessionUser } from "../../composables/useSessionUser.js";
+import { MasterUnitkerjaService } from "../../service/MasterUnitkerja/MasterUnitkerjaService.js";
 
 const toast = useToast();
 const user = useSessionUser();
@@ -40,12 +41,27 @@ const groupUker = ref([
 ]);
 const selectedGroupUker = ref();
 
+const loadUnitKerja = async () => {
+  loading.value = true;
+
+  try {
+    const response = await MasterUnitkerjaService.loadDataMasterUnitkerja();
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    dataMasterUnitKerja.value = response.data;
+  } catch (error) {
+    toast.error("Data Gagal Diambil");
+  } finally {
+    loading.value = false;
+  }
+};
+
 const openModal = () => {
   modalUnitKerja.value.show();
 };
 
 const closeModal = () => {
   modalUnitKerja.value.hide();
+  formMasterUnitKerja.value.reset();
 };
 
 const handleSubmit = async () => {
@@ -94,18 +110,15 @@ const onApprove = (id) => {
 
 const onEdit = async (id) => {
   try {
-    const responseUnitKerja = await getMasterUnitKerjaById(id);
+    const response = await MasterUnitkerjaService.getEditData(id);
     openModal();
 
-    formMasterUnitKerja.value.idUnitKerja.value =
-      responseUnitKerja.data.id_unitkerja;
-    formMasterUnitKerja.value.namaUnitKerja.value =
-      responseUnitKerja.data.nama_unitkerja;
-    formMasterUnitKerja.value.kodeUker.value =
-      responseUnitKerja.data.kode_unitkerja;
+    formMasterUnitKerja.value.idUnitKerja.value = response.idUnitKerja;
+    formMasterUnitKerja.value.namaUnitKerja.value = response.namaUnitKerja;
+    formMasterUnitKerja.value.kodeUker.value = response.kodeUker;
     selectedGroupUker.value = [
       {
-        namaGroup: responseUnitKerja.data.group_unitkerja,
+        namaGroup: response.groupUnitKerja,
       },
     ];
   } catch (err) {
@@ -132,21 +145,6 @@ const onDelete = async (id) => {
     toast.error("Data Unit Kerja Dagal Di Hapus");
   } finally {
     refreshData();
-  }
-};
-
-const loadUnitKerja = async () => {
-  loading.value = true;
-
-  await new Promise((resolve) => setTimeout(resolve, 1000));
-  try {
-    const responseUnitKerja = await getMasterUnitKerja();
-
-    dataMasterUnitKerja.value = responseUnitKerja.data;
-  } catch (error) {
-    toast.error("Data Gagal Diambil");
-  } finally {
-    loading.value = false;
   }
 };
 
@@ -257,7 +255,7 @@ onMounted(() => {
     <div class="card-body p-4">
       <DataTableToolbar
         title="Daftar Menu Tersistem"
-        badgeText="CRO Portal"
+        badgeText="Admin Portal"
         :showCreate="true"
         createText="Tambah Unit Kerja"
         @create="openModal"

@@ -24,9 +24,9 @@ const columns = MasterMenuDatatable();
 const loadMenu = async () => {
   loading.value = true;
 
-  await new Promise((resolve) => setTimeout(resolve, 1000));
   try {
     const response = await MasterMenuService.loadDataMasterMenu();
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     dataMasterMenu.value = response.dataMasterMenu;
     parentMenu.value = response.parentMenu;
@@ -37,19 +37,9 @@ const loadMenu = async () => {
   }
 };
 
-const openModal = () => {
-  modalMenu.value.show();
-};
-
-const closeModal = () => {
-  modalMenu.value.hide();
-};
-
 const onEdit = async (id) => {
   try {
     const response = await MasterMenuService.getEditData(id);
-    console.log(response.id_menu);
-
     openModal();
     formMasterMenu.value.idMenu.value = response.idMenu;
     formMasterMenu.value.namaMenu.value = response.namaMenu;
@@ -100,8 +90,6 @@ const onApprove = (id) => {
 };
 
 const handleSubmit = async () => {
-  closeModal();
-
   try {
     loading.value = true;
     const formData = new FormData(formMasterMenu.value);
@@ -109,10 +97,11 @@ const handleSubmit = async () => {
     const data = {
       namaMenu: formData.get("namaMenu"),
       urlMenu: formData.get("urlMenu"),
-      sortMenu: formData.get("sortOrder"),
+      sortOrder: formData.get("sortOrder"),
       parentMenu: selectedParent.value?.id_menu ?? 0,
       showMenu: formData.get("showMenu"),
     };
+    console.log(data);
 
     if (idMenu) {
       data.updatedBy = user.value.nama_lengkap;
@@ -126,9 +115,19 @@ const handleSubmit = async () => {
   } catch (err) {
     toast.error("Data gagal disimpan");
   } finally {
+    closeModal();
     loading.value = false;
     refreshData();
   }
+};
+
+const openModal = () => {
+  modalMenu.value.show();
+};
+
+const closeModal = () => {
+  modalMenu.value.hide();
+  formMasterMenu.value.reset();
 };
 
 const refreshData = () => {
@@ -278,7 +277,7 @@ onMounted(() => {
     <div class="card-body p-4">
       <DataTableToolbar
         title="Daftar Menu Tersistem"
-        badgeText="CRO Portal"
+        badgeText="Admin Portal"
         :showCreate="true"
         createText="Tambah Menu Baru"
         @create="openModal"
