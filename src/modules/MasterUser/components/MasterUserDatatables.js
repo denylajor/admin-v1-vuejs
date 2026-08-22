@@ -37,7 +37,7 @@ export const MasterUserDatatable = () => {
       title: "Nama Unit Kerja",
     },
     {
-      data: "group_unitkerja",
+      data: "nama_groupuker",
       title: "Group Unit Kerja",
     },
     {

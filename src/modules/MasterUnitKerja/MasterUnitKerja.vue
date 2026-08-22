@@ -1,13 +1,6 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useToast } from "vue-toastification";
-import {
-  getMasterUnitKerja,
-  deleteMasterUnitKerja,
-  updateMasterUnitKerja,
-  getMasterUnitKerjaById,
-  createMasterUnitKerja,
-} from "../../api/MasterUnitKerja/MasterUnitKerjaApi.js";
 import ModernLoading from "../../components/Loading/ModernLoading.vue";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import DataTable from "../../components/DataTable/DataTable.vue";
@@ -25,21 +18,8 @@ const dataMasterUnitKerja = ref([]);
 const columns = MasterUnitKerjaDatatable();
 const modalUnitKerja = ref();
 const formMasterUnitKerja = ref();
-const groupUker = ref([
-  {
-    idGroup: 1,
-    namaGroup: "Kantor Pusat",
-  },
-  {
-    idGroup: 2,
-    namaGroup: "Konvensional",
-  },
-  {
-    idGroup: 3,
-    namaGroup: "Kolaborasi",
-  },
-]);
-const selectedGroupUker = ref();
+const groupUker = ref([]);
+const selectedGroupUker = ref(null);
 
 const loadUnitKerja = async () => {
   loading.value = true;
@@ -47,7 +27,8 @@ const loadUnitKerja = async () => {
   try {
     const response = await MasterUnitkerjaService.loadDataMasterUnitkerja();
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    dataMasterUnitKerja.value = response.data;
+    dataMasterUnitKerja.value = response.dataMasterUker;
+    groupUker.value = response.dataGroupUker;
   } catch (error) {
     toast.error("Data Gagal Diambil");
   } finally {
@@ -55,57 +36,38 @@ const loadUnitKerja = async () => {
   }
 };
 
-const openModal = () => {
-  modalUnitKerja.value.show();
-};
-
-const closeModal = () => {
-  modalUnitKerja.value.hide();
-  formMasterUnitKerja.value.reset();
-};
-
 const handleSubmit = async () => {
-  closeModal();
   loading.value = true;
 
   try {
     const formData = new FormData(formMasterUnitKerja.value);
     const idUnitKerja = formData.get("idUnitKerja");
-    let responseUnitKerja;
+
+    const data = {
+      namaUker: formData.get("namaUnitKerja"),
+      kodeUker: formData.get("kodeUker"),
+      groupUker: selectedGroupUker.value?.id_groupuker ?? 1,
+    };
 
     if (idUnitKerja) {
-      const data = {
-        namaUker: formData.get("namaUnitKerja"),
-        kodeUker: formData.get("kodeUker"),
-        groupUker: selectedGroupUker.value?.idGroup ?? 1,
-        updatedBy: user.value.nama_lengkap,
-      };
-      responseUnitKerja = await updateMasterUnitKerja(idUnitKerja, data);
+      data.updatedBy = user.value.nama_lengkap;
     } else {
-      const data = {
-        namaUker: formData.get("namaUnitKerja"),
-        groupUker: selectedGroupUker.value?.idGroup ?? 1,
-        kodeUker: formData.get("kodeUker"),
-        createdBy: user.value.nama_lengkap,
-        createdAt: new Date().toISOString().slice(0, 19).replace("T", " "),
-      };
-      responseUnitKerja = await createMasterUnitKerja(data);
+      data.createdBy = user.value.nama_lengkap;
+      data.createdAt = new Date().toISOString().slice(0, 19).replace("T", " ");
     }
-    toast.success(responseUnitKerja.responseMessage);
+
+    const response = await MasterUnitkerjaService.submitAddorEdit(
+      idUnitKerja,
+      data,
+    );
+    toast.success(response.responseMessage);
   } catch (err) {
     toast.error("Data gagal disimpan");
   } finally {
-    refreshData();
+    closeModal();
     loading.value = false;
+    refreshData();
   }
-};
-
-const onView = (id) => {
-  toast.info(`Menampilkan detail untuk Unit Kerja ID: ${id}`);
-};
-
-const onApprove = (id) => {
-  toast.success(`Berhasil menyetujui Unit Kerja ID: ${id}`);
 };
 
 const onEdit = async (id) => {
@@ -116,11 +78,10 @@ const onEdit = async (id) => {
     formMasterUnitKerja.value.idUnitKerja.value = response.idUnitKerja;
     formMasterUnitKerja.value.namaUnitKerja.value = response.namaUnitKerja;
     formMasterUnitKerja.value.kodeUker.value = response.kodeUker;
-    selectedGroupUker.value = [
-      {
-        namaGroup: response.groupUnitKerja,
-      },
-    ];
+    selectedGroupUker.value = {
+      nama_groupuker: response.namaGroupUker,
+      id_groupuker: response.groupUnitKerja,
+    };
   } catch (err) {
     toast.error("Data gagal diambil");
   }
@@ -136,16 +97,38 @@ const onDelete = async (id) => {
     cancelButtonText: "Batal",
   });
 
+  if (!result.isConfirmed) {
+    return;
+  }
+
   try {
-    if (result.isConfirmed) {
-      const responseDelete = await deleteMasterUnitKerja(id);
-      toast.success(responseDelete.responseMessage);
-    }
+    const responseDelete =
+      await MasterUnitkerjaService.deleteMasterUnitkerja(id);
+    toast.success(responseDelete.responseMessage);
+    refreshData();
   } catch (err) {
     toast.error("Data Unit Kerja Dagal Di Hapus");
   } finally {
-    refreshData();
+    loading.value = false;
   }
+};
+
+const openModal = () => {
+  modalUnitKerja.value.show();
+};
+
+const closeModal = () => {
+  formMasterUnitKerja.value.reset();
+  selectedGroupUker.value = null;
+  modalUnitKerja.value.hide();
+};
+
+const onView = (id) => {
+  toast.info(`Menampilkan detail untuk Unit Kerja ID: ${id}`);
+};
+
+const onApprove = (id) => {
+  toast.success(`Berhasil menyetujui Unit Kerja ID: ${id}`);
 };
 
 const refreshData = () => {
@@ -201,8 +184,8 @@ onMounted(() => {
         <Multiselect
           v-model="selectedGroupUker"
           :options="groupUker"
-          label="namaGroup"
-          track-by="idGroup"
+          label="nama_groupuker"
+          track-by="id_groupuker"
           placeholder="Pilih Group Unit Kerja"
         />
       </div>
@@ -241,9 +224,6 @@ onMounted(() => {
         </span>
         <div>
           <h5 class="mb-0 fw-bold text-dark">List Master Unit Kerja</h5>
-          <!-- <small class="text-muted"
-            >Kelola struktur navigasi dan hak akses menu portal</small
-          > -->
         </div>
       </div>
       <span

@@ -58,12 +58,42 @@ const handleSubmit = async () => {
   }
 };
 
-const onEdit = async () => {
-  console.log("Edit");
+const onEdit = async (id) => {
+  try {
+    const response = await GroupUkerService.getEditData(id);
+
+    openModal();
+    formGroupUker.value.idGroupUker.value = response.data.id_groupuker;
+    formGroupUker.value.namaGroupUker.value = response.data.nama_groupuker;
+  } catch {
+    toast.error("Data gagal diambil");
+  }
 };
 
-const onDelete = async () => {
-  console.log("Delete");
+const onDelete = async (id) => {
+  const result = await swal.fire({
+    title: "Hapus Data Ini?",
+    text: "Apakah anda yakin ingin menghapus data ini?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Ya, Hapus",
+    cancelButtonText: "Batal",
+  });
+
+  if (!result.isConfirmed) {
+    return;
+  }
+  try {
+    loading.value = true;
+    await GroupUkerService.deleteGroupUker(id);
+
+    toast.success("Data berhasil dihapus");
+    refreshData();
+  } catch (err) {
+    toast.error("Data gagal dihapus");
+  } finally {
+    loading.value = false;
+  }
 };
 
 const openModal = () => {
@@ -143,7 +173,7 @@ onMounted(() => {
       </div>
       <span
         class="badge bg-light text-dark border px-3 py-1 fw-semibold rounded-pill"
-        >Total: {{ dataGroupUker.length }} Data</span
+        >Total: {{ dataGroupUker.length }} Group Uker</span
       >
     </div>
 

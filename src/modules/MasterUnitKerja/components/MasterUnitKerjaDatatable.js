@@ -18,7 +18,7 @@ export const MasterUnitKerjaDatatable = () => {
     },
 
     {
-      data: "group_unitkerja",
+      data: "nama_groupuker",
       title: "Group Unit Kerja",
       className: "text-left",
     },

@@ -15,7 +15,7 @@ const toast = useToast();
 const loading = ref(false);
 const dataMasterMenu = ref([]);
 const parentMenu = ref([]);
-const selectedParent = ref();
+const selectedParent = ref(null);
 const formMasterMenu = ref();
 const user = useSessionUser();
 const modalMenu = ref();
@@ -81,14 +81,6 @@ const onDelete = async (id) => {
   }
 };
 
-const onView = (id) => {
-  toast.info(`Menampilkan detail untuk menu ID: ${id}`);
-};
-
-const onApprove = (id) => {
-  toast.success(`Berhasil menyetujui menu ID: ${id}`);
-};
-
 const handleSubmit = async () => {
   try {
     loading.value = true;
@@ -101,12 +93,12 @@ const handleSubmit = async () => {
       parentMenu: selectedParent.value?.id_menu ?? 0,
       showMenu: formData.get("showMenu"),
     };
-    console.log(data);
 
     if (idMenu) {
       data.updatedBy = user.value.nama_lengkap;
     } else {
       data.createdBy = user.value.nama_lengkap;
+      data.createdAt = new Date().toISOString().slice(0, 19).replace("T", " ");
     }
 
     const response = await MasterMenuService.submitAddorEdit(idMenu, data);
@@ -125,9 +117,18 @@ const openModal = () => {
   modalMenu.value.show();
 };
 
+const onView = (id) => {
+  toast.info(`Menampilkan detail untuk menu ID: ${id}`);
+};
+
+const onApprove = (id) => {
+  toast.success(`Berhasil menyetujui menu ID: ${id}`);
+};
+
 const closeModal = () => {
-  modalMenu.value.hide();
   formMasterMenu.value.reset();
+  selectedParent.value = null;
+  modalMenu.value.hide();
 };
 
 const refreshData = () => {

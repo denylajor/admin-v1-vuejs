@@ -23,7 +23,6 @@ export const GroupUkerDatatable = () => {
       orderable: false,
       searchable: false,
       className: "text-center",
-
       render(data, type, row) {
         return `
           <div class="table-actions-group">
