@@ -46,10 +46,7 @@ export const MasterMenuService = {
     if (idMenu) {
       return await updateMasterMenu(idMenu, data);
     }
-    return await createMasterMenu({
-      ...data,
-      createdAt: new Date().toISOString().slice(0, 19).replace("T", " "),
-    });
+    return await createMasterMenu(data);
   },
 
   async deleteData(id) {

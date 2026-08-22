@@ -53,7 +53,7 @@ const refreshData = () => {
     <div class="card-body p-4">
       <DataTableToolbar
         title="Daftar Menu Tersistem"
-        badgeText="CRO Portal"
+        badgeText="Admin Portal"
         @create="openModal"
         @refresh="refreshData"
       />

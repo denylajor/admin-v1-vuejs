@@ -44,7 +44,7 @@ onMounted(() => {
             <div class="col-lg-7 mb-3 mb-lg-0">
               <div class="d-flex align-items-center mb-2">
                 <span class="bgi-hero-badge me-2">
-                  <i class="bx bx-shield-quarter"></i> CRO Portal Executive
+                  <i class="bx bx-shield-quarter"></i> Admin Portal Executive
                 </span>
               </div>
               <h3 class="text-white fw-bold mb-2">

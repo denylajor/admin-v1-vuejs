@@ -15,7 +15,7 @@ const toast = useToast();
 const loading = ref(false);
 const dataMasterMenu = ref([]);
 const parentMenu = ref([]);
-const selectedParent = ref();
+const selectedParent = ref(null);
 const formMasterMenu = ref();
 const user = useSessionUser();
 const modalMenu = ref();
@@ -24,9 +24,9 @@ const columns = MasterMenuDatatable();
 const loadMenu = async () => {
   loading.value = true;
 
-  await new Promise((resolve) => setTimeout(resolve, 1000));
   try {
     const response = await MasterMenuService.loadDataMasterMenu();
+    await new Promise((resolve) => setTimeout(resolve, 1000));
 
     dataMasterMenu.value = response.dataMasterMenu;
     parentMenu.value = response.parentMenu;
@@ -37,19 +37,9 @@ const loadMenu = async () => {
   }
 };
 
-const openModal = () => {
-  modalMenu.value.show();
-};
-
-const closeModal = () => {
-  modalMenu.value.hide();
-};
-
 const onEdit = async (id) => {
   try {
     const response = await MasterMenuService.getEditData(id);
-    console.log(response.id_menu);
-
     openModal();
     formMasterMenu.value.idMenu.value = response.idMenu;
     formMasterMenu.value.namaMenu.value = response.namaMenu;
@@ -91,17 +81,7 @@ const onDelete = async (id) => {
   }
 };
 
-const onView = (id) => {
-  toast.info(`Menampilkan detail untuk menu ID: ${id}`);
-};
-
-const onApprove = (id) => {
-  toast.success(`Berhasil menyetujui menu ID: ${id}`);
-};
-
 const handleSubmit = async () => {
-  closeModal();
-
   try {
     loading.value = true;
     const formData = new FormData(formMasterMenu.value);
@@ -109,7 +89,7 @@ const handleSubmit = async () => {
     const data = {
       namaMenu: formData.get("namaMenu"),
       urlMenu: formData.get("urlMenu"),
-      sortMenu: formData.get("sortOrder"),
+      sortOrder: formData.get("sortOrder"),
       parentMenu: selectedParent.value?.id_menu ?? 0,
       showMenu: formData.get("showMenu"),
     };
@@ -118,6 +98,7 @@ const handleSubmit = async () => {
       data.updatedBy = user.value.nama_lengkap;
     } else {
       data.createdBy = user.value.nama_lengkap;
+      data.createdAt = new Date().toISOString().slice(0, 19).replace("T", " ");
     }
 
     const response = await MasterMenuService.submitAddorEdit(idMenu, data);
@@ -126,9 +107,28 @@ const handleSubmit = async () => {
   } catch (err) {
     toast.error("Data gagal disimpan");
   } finally {
+    closeModal();
     loading.value = false;
     refreshData();
   }
+};
+
+const openModal = () => {
+  modalMenu.value.show();
+};
+
+const onView = (id) => {
+  toast.info(`Menampilkan detail untuk menu ID: ${id}`);
+};
+
+const onApprove = (id) => {
+  toast.success(`Berhasil menyetujui menu ID: ${id}`);
+};
+
+const closeModal = () => {
+  formMasterMenu.value.reset();
+  selectedParent.value = null;
+  modalMenu.value.hide();
 };
 
 const refreshData = () => {
@@ -278,7 +278,7 @@ onMounted(() => {
     <div class="card-body p-4">
       <DataTableToolbar
         title="Daftar Menu Tersistem"
-        badgeText="CRO Portal"
+        badgeText="Admin Portal"
         :showCreate="true"
         createText="Tambah Menu Baru"
         @create="openModal"

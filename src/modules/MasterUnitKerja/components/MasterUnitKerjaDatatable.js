@@ -1,3 +1,5 @@
+import { ActionButton } from "../../../components/Button/ActionButton";
+
 export const MasterUnitKerjaDatatable = () => {
   return [
     {
@@ -16,7 +18,7 @@ export const MasterUnitKerjaDatatable = () => {
     },
 
     {
-      data: "group_unitkerja",
+      data: "nama_groupuker",
       title: "Group Unit Kerja",
       className: "text-left",
     },
@@ -33,48 +35,11 @@ export const MasterUnitKerjaDatatable = () => {
       orderable: false,
       searchable: false,
       className: "text-center",
-
       render(data, type, row) {
-        // <button
-        //       type="button"
-        //       class="btn table-action-btn action-btn-view btn-view"
-        //       data-id="${row.id_menu}"
-        //       title="Lihat Detail Menu"
-        //       aria-label="Detail Menu">
-        //       <span class="action-shimmer"></span>
-        //       <i class="bx bx-show"></i>
-        //     </button>
-
-        //     <button
-        //       type="button"
-        //       class="btn table-action-btn action-btn-approve btn-approve"
-        //       data-id="${row.id_menu}"
-        //       title="Setujui Menu"
-        //       aria-label="Setujui Menu">
-        //       <span class="action-shimmer"></span>
-        //       <i class="bx bx-check-circle"></i>
-        //     </button>
         return `
           <div class="table-actions-group">
-            <button
-              type="button"
-              class="btn table-action-btn action-btn-edit btn-edit"
-              data-id="${row.id_unitkerja}"
-              title="Edit Data Menu"
-              aria-label="Edit Menu">
-              <span class="action-shimmer"></span>
-              <i class="bx bx-edit-alt"></i>
-            </button>
-
-            <button
-              type="button"
-              class="btn table-action-btn action-btn-delete btn-delete"
-              data-id="${row.id_unitkerja}"
-              title="Hapus Data Menu"
-              aria-label="Hapus Menu">
-              <span class="action-shimmer"></span>
-              <i class="bx bx-trash"></i>
-            </button>
+            ${ActionButton({ id: row.id_unitkerja, icon: "bx bx-edit-alt", className: "edit", title: "Edit Data UniKerja" })}
+            ${ActionButton({ id: row.id_unitkerja, icon: "bx bx-trash", className: "delete", title: "Hapus Data UniKerja" })}
           </div>
         `;
       },
