@@ -113,16 +113,16 @@ const handleSubmit = async () => {
   }
 };
 
-const openModal = () => {
-  modalMenu.value.show();
-};
-
 const onView = (id) => {
   toast.info(`Menampilkan detail untuk menu ID: ${id}`);
 };
 
 const onApprove = (id) => {
   toast.success(`Berhasil menyetujui menu ID: ${id}`);
+};
+
+const openModal = () => {
+  modalMenu.value.show();
 };
 
 const closeModal = () => {
