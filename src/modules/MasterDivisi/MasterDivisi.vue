@@ -53,12 +53,13 @@ const handleSubmit = async () => {
       data.createdAt = new Date().toISOString().slice(0, 19).replace("T", " ");
     }
 
-    console.log(data);
+    const response = await MasterDivisiService.submitAddorEdit(idDivsi, data);
+    toast.success(response.responseMessage);
   } catch (err) {
     toast.error("Data gagal disimpan");
   } finally {
-    closeModal();
     loading.value = false;
+    closeModal();
     refreshData();
   }
 };
@@ -75,25 +76,42 @@ const onEdit = async (id) => {
   }
 };
 
-const onDelete = async () => {
-  console.log("load data");
+const onDelete = async (id) => {
+  const result = await swal.fire({
+    title: "Hapus Data Ini?",
+    text: "Apakah anda yakin ingin menghapus data ini ?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Ya, Hapus",
+    cancelButtonText: "Batal",
+  });
+
+  if (!result.isConfirmed) {
+    return;
+  }
+
+  try {
+    const responseDelete = await MasterDivisiService.deleteDivisi(id);
+    toast.success(responseDelete.responseMessage);
+    refreshData();
+  } catch (err) {
+    toast.error("Data Divisi Dagal Di Hapus");
+  } finally {
+    loading.value = false;
+  }
 };
 
 const openModal = async () => {
   modalDivisi.value.show();
 };
 
-// const closeModal = async () => {
-//   formDivisi.value.reset();
-//   modalDivisi.value.hide();
-// };
-
 const closeModal = async () => {
-  console.log("load data");
+  formDivisi.value.reset();
+  modalDivisi.value.hide();
 };
 
 const refreshData = async () => {
-  console.log("load data");
+  loadData();
 };
 
 onMounted(() => {
