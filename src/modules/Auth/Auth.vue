@@ -35,6 +35,7 @@ const handleLogin = async () => {
 
   try {
     const responseLogin = await login(form.username, form.password);
+    console.log(responseLogin);
 
     await new Promise((resolve) => setTimeout(resolve, 500));
     setToken(responseLogin.data.token);
@@ -42,7 +43,8 @@ const handleLogin = async () => {
     toast.success("Login Berhasil! Selamat datang kembali .");
     router.push("/admin-v1/Dashboard");
   } catch (err) {
-    errorMessage.value = "Terjadi kesalahan koneksi server. Silakan coba lagi.";
+    errorMessage.value =
+      "Terjadi kesalahan koneksi server. Silakan coba lagi." + err;
   } finally {
     isLoading.value = false;
   }

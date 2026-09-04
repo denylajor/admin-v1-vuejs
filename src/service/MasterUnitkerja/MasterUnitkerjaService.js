@@ -1,4 +1,4 @@
-import { getAllGroupUker } from "../../api/GroupUker/GroupUkerApi";
+import { getAllGroupUker } from "../../api/MasterGroupUker/MasterGroupUkerApi";
 import {
   createMasterUnitKerja,
   deleteMasterUnitKerja,

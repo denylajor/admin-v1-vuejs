@@ -9,7 +9,8 @@ import PermissionUser from "../modules/PermissionUser/PermissionUser.vue";
 import NotFound from "../modules/NotFound/NotFound.vue";
 import { useToken } from "../composables/useSessionUser.js";
 import MasterUser from "../modules/MasterUser/MasterUser.vue";
-import Groupuker from "../modules/Groupuker/Groupuker.vue";
+import Groupuker from "../modules/MasterGroupuker/MasterGroupuker.vue";
+import MasterBagian from "../modules/MasterBagian/MasterBagian.vue";
 
 const routes = [
   {
@@ -66,6 +67,11 @@ const routes = [
         path: "MasterDivisi",
         name: "MasterDivisi",
         component: MasterDivisi,
+      },
+      {
+        path: "MasterBagian",
+        name: "MasterBagian",
+        component: MasterBagian,
       },
     ],
   },
