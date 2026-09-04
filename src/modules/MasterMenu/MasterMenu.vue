@@ -200,6 +200,7 @@ onMounted(() => {
           label="nama_menu"
           track-by="id_menu"
           placeholder="Pilih Parent Menu"
+          required
         />
       </div>
 

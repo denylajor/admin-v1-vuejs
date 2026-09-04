@@ -4,7 +4,7 @@ import {
   getAllGroupUker,
   getGroupUkerbyId,
   updatedGroupUker,
-} from "../../api/GroupUker/GroupUkerApi";
+} from "../../api/MasterGroupUker/MasterGroupUkerApi.js";
 
 export const GroupUkerService = {
   async loadDataGroupUker() {

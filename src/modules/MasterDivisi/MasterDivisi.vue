@@ -9,7 +9,7 @@ import Modal from "../../components/Modal/Modal.vue";
 import { useSessionUser } from "../../composables/useSessionUser.js";
 import swal from "../../components/Swal/swal.js";
 import { MasterDivisiDatatable } from "./components/MasterDivisiDatatable.js";
-import { MasterDivisiService } from "../../service/Divisi/MasterDivisiService.js";
+import { MasterDivisiService } from "../../service/MasterDivisi/MasterDivisiService.js";
 
 const toast = useToast();
 const loading = ref(false);
