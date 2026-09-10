@@ -35,7 +35,6 @@ const handleLogin = async () => {
 
   try {
     const responseLogin = await login(form.username, form.password);
-    console.log(responseLogin);
 
     await new Promise((resolve) => setTimeout(resolve, 500));
     setToken(responseLogin.data.token);
