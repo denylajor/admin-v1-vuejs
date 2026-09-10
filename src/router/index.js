@@ -11,6 +11,7 @@ import { useToken } from "../composables/useSessionUser.js";
 import MasterUser from "../modules/MasterUser/MasterUser.vue";
 import Groupuker from "../modules/MasterGroupuker/MasterGroupuker.vue";
 import MasterBagian from "../modules/MasterBagian/MasterBagian.vue";
+import MasterJabatan from "../modules/MasterJabatan/MasterJabatan.vue";
 
 const routes = [
   {
@@ -72,6 +73,11 @@ const routes = [
         path: "MasterBagian",
         name: "MasterBagian",
         component: MasterBagian,
+      },
+      {
+        path: "MasterJabatan",
+        name: "MasterJabatan",
+        component: MasterJabatan,
       },
     ],
   },
