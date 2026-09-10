@@ -10,6 +10,7 @@ import { useSessionUser } from "../../composables/useSessionUser.js";
 import swal from "../../components/Swal/swal.js";
 
 import { MasterJabatanDatatable } from "./components/MasterJabatanDatatable.js";
+import { MasterJabatanService } from "../../service/MasterJabatan/MasterJabatanService.js";
 
 const toast = useToast();
 const loading = ref(false);
@@ -17,12 +18,17 @@ const user = useSessionUser();
 const modalJabatan = ref();
 const formMasterJabatan = ref();
 const dataMasterJabatan = ref([]);
+const dataBagian = ref([]);
+const selectBagian = ref(null);
 const columns = MasterJabatanDatatable();
 
 const loadData = async () => {
   loading.value = true;
 
   try {
+    const response = await MasterJabatanService.loadDataMasterJabatan();
+    dataMasterJabatan.value = response.dataJabatan;
+    dataBagian.value = response.dataBagian;
     await new Promise((resolve) => setTimeout(resolve, 1000));
   } catch (err) {
     toast.error("Data gagal diambil");
@@ -31,10 +37,51 @@ const loadData = async () => {
   }
 };
 
+const customLabelBagian = (option) => {
+  return `${option.nama_divisi} | ${option.nama_bagian}`;
+};
+
+const handleSubmit = async () => {
+  try {
+    const formData = new FormData(formMasterJabatan.value);
+    const idJabatan = formData.get("idJabatan");
+    const data = {
+      idBagian: selectBagian.value?.id_bagian ?? 0,
+      namaJabatan: formData.get("namaJabatan"),
+    };
+
+    if (idJabatan) {
+      data.updatedBy = user.value.nama_lengkap;
+    } else {
+      data.createdBy = user.value.nama_lengkap;
+      data.createdAt = new Date().toISOString().slice(0, 19).replace("T", " ");
+    }
+
+    const response = await MasterJabatanService.submitAddorEdit(
+      idJabatan,
+      data,
+    );
+    toast.success(response.responseMessage);
+  } catch (err) {
+    toast.error("Data gagal disimpan");
+  } finally {
+    closeModal();
+    loading.value = false;
+    refreshData();
+  }
+};
+
 const onEdit = async (id) => {
   try {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    // openModal();
+    const response = await MasterJabatanService.getEditData(id);
+    openModal();
+    formMasterJabatan.value.idJabatan.value = response.data.id_jabatan;
+    selectBagian.value = {
+      id_bagian: response.data.id_bagian,
+      nama_divisi: response.data.nama_divisi,
+      nama_bagian: response.data.nama_bagian,
+    };
+    formMasterJabatan.value.namaJabatan.value = response.data.nama_jabatan;
   } catch (err) {
     toast.error("Data gagal diambil");
   }
@@ -47,6 +94,24 @@ const onDelete = async (id) => {
     icon: "warning",
     showCancelButton: true,
   });
+
+  if (!result.isConfirmed) {
+    return;
+  }
+
+  try {
+    loading.value = true;
+    const response = await MasterJabatanService.deleteData(id);
+
+    if (response) {
+      toast.success("Data berhasil dihapus");
+      refreshData();
+    }
+  } catch (err) {
+    toast.error("Data gagal dihapus");
+  } finally {
+    loading.value = false;
+  }
 };
 
 const openModal = () => {
@@ -54,9 +119,10 @@ const openModal = () => {
 };
 
 const closeModal = () => {
-  formMasterMenu.value.reset();
+  formMasterJabatan.value.reset();
   modalJabatan.value.hide();
   formMasterJabatan.value = null;
+  selectBagian.value = null;
 };
 
 const refreshData = () => {
@@ -69,6 +135,53 @@ onMounted(() => {
 </script>
 
 <template>
+  <Modal
+    :id="'modalJabatan'"
+    ref="modalJabatan"
+    title="Tambah/Edit Master Jabatan"
+    size="lg"
+  >
+    <form
+      id="formMasterJabatan"
+      ref="formMasterJabatan"
+      @submit.prevent="handleSubmit"
+    >
+      <input type="text" name="idJabatan" id="idJabatan" hidden />
+
+      <div class="mb-3">
+        <label>Bagian</label>
+        <Multiselect
+          v-model="selectBagian"
+          :options="dataBagian"
+          :custom-label="customLabelBagian"
+          track-by="id_bagian"
+          placeholder="Pilih Bagian"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label>Nama Jabatan</label>
+        <input
+          type="text"
+          class="form-control"
+          name="namaJabatan"
+          id="namaJabatan"
+          placeholder="Masukkan Nama Jabatan"
+          autocomplete="off"
+          required
+        />
+      </div>
+    </form>
+
+    <template #footer>
+      <button class="btn btn-danger" @click="closeModal">Batal</button>
+      <button type="submit" form="formMasterJabatan" class="btn btn-primary">
+        Simpan
+      </button>
+    </template>
+  </Modal>
+
   <ModernLoading
     v-if="loading"
     variant="table-skeleton"
@@ -98,7 +211,7 @@ onMounted(() => {
       </div>
       <span
         class="badge bg-light text-dark border px-3 py-1 fw-semibold rounded-pill"
-        >Total: 0 Jabatan</span
+        >Total: {{ dataMasterJabatan.length }} Jabatan</span
       >
     </div>
 
