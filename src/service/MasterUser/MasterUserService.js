@@ -1,12 +1,38 @@
+import { getAllMasterJabatan } from "../../api/MasterJabatan/MasterJabatanApi";
+import { getMasterUnitKerja } from "../../api/MasterUnitKerja/MasterUnitKerjaApi";
 import {
-  getAllMasterMenu,
+  createMasterUser,
+  getAllMasterUser,
+  getMasterUserById,
   isActiveUser,
+  updateMasterUser,
 } from "../../api/MasterUser/MasterUserApi";
 
 export const MasterUserService = {
   async loadDataMasterService() {
-    const response = await getAllMasterMenu();
-    return response.data;
+    const [responseMasterUser, responseJabatan, responseUker] =
+      await Promise.all([
+        getAllMasterUser(),
+        getAllMasterJabatan(),
+        getMasterUnitKerja(),
+      ]);
+    return {
+      dataUser: responseMasterUser.data,
+      dataJabatan: responseJabatan.data,
+      dataUker: responseUker.data,
+    };
+  },
+
+  async getEditData(id) {
+    return await getMasterUserById(id);
+  },
+
+  async submitAddorEdit(idUser, data) {
+    if (idUser) {
+      return await updateMasterUser(idUser, data);
+    }
+
+    return await createMasterUser(data);
   },
 
   async isActiveUser(id, flag, data) {

@@ -120,9 +120,8 @@ const openModal = () => {
 
 const closeModal = () => {
   formMasterJabatan.value.reset();
-  modalJabatan.value.hide();
-  formMasterJabatan.value = null;
   selectBagian.value = null;
+  modalJabatan.value.hide();
 };
 
 const refreshData = () => {

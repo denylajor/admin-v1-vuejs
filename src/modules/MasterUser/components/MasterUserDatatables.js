@@ -17,6 +17,10 @@ export const MasterUserDatatable = () => {
       title: "Personal Number",
     },
     {
+      data: "username",
+      title: "Username",
+    },
+    {
       data: "nama_lengkap",
       title: "Nama Lengkap",
     },
