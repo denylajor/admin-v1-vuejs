@@ -9,10 +9,26 @@ import { MasterUserService } from "../../service/MasterUser/MasterUserService.js
 import { MasterUserDatatable } from "./components/MasterUserDatatables.js";
 import { useSessionUser } from "../../composables/useSessionUser.js";
 import Modal from "../../components/Modal/Modal.vue";
+import Multiselect from "vue-multiselect";
 
 const loading = ref(false);
 const toast = useToast();
 const dataMasterUser = ref([]);
+const dataJabatan = ref([]);
+const dataUnitKerja = ref([]);
+const dataKelamin = ref([
+  {
+    id: "L",
+    jenis: "Laki - Laki",
+  },
+  {
+    id: "P",
+    jenis: "Perempuan",
+  },
+]);
+const selectedUnitKerja = ref(null);
+const selectedJabatan = ref(null);
+const selectedJenisKelamin = ref(null);
 const columns = MasterUserDatatable();
 const modalUser = ref();
 const formMasterUser = ref();
@@ -24,7 +40,9 @@ const loadMenu = async () => {
   try {
     const response = await MasterUserService.loadDataMasterService();
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    dataMasterUser.value = response;
+    dataMasterUser.value = response.dataUser;
+    dataJabatan.value = response.dataJabatan;
+    dataUnitKerja.value = response.dataUker;
   } catch {
     toast.error("Data gagal diambil");
   } finally {
@@ -32,8 +50,67 @@ const loadMenu = async () => {
   }
 };
 
-const refreshData = () => {
-  loadMenu();
+const onEdit = async (id) => {
+  try {
+    const response = await MasterUserService.getEditData(id);
+    openModal();
+    formMasterUser.value.idUser.value = response.data.id_user;
+    selectedJabatan.value = {
+      id_jabatan: response.data.id_jabatan,
+      nama_divisi: response.data.nama_divisi,
+      nama_bagian: response.data.nama_bagian,
+      nama_jabatan: response.data.nama_jabatan,
+    };
+    formMasterUser.value.username.value = response.data.username;
+    formMasterUser.value.namaLengkap.value = response.data.nama_lengkap;
+    formMasterUser.value.pn.value = response.data.pn;
+    formMasterUser.value.noTelp.value = response.data.no_telp;
+    formMasterUser.value.email.value = response.data.email;
+    selectedJenisKelamin.value = {
+      id: response.data.jenis_kelamin,
+      jenis: response.data.jenis_kelamin == "L" ? "Laki - Laki" : "Perempuan",
+    };
+    selectedUnitKerja.value = {
+      id_unitkerja: response.data.id_unitkerja,
+      nama_unitkerja: response.data.nama_unitkerja,
+    };
+    formMasterUser.value.alamat.value = response.data.alamat;
+  } catch (err) {
+    toast.error("Data gagal diambil");
+  }
+};
+
+const handleSubmit = async () => {
+  const formData = new FormData(formMasterUser.value);
+  const idUser = formData.get("idUser");
+  const data = {
+    idJabatan: selectedJabatan.value?.id_jabatan,
+    username: formData.get("username"),
+    password: formData.get("password"),
+    namaLengkap: formData.get("namaLengkap"),
+    pn: formData.get("pn"),
+    noTelp: formData.get("noTelp"),
+    email: formData.get("email"),
+    idUnitKerja: selectedUnitKerja.value?.id_unitkerja ?? 0,
+    jenisKelamin: selectedJenisKelamin.value?.jenis ?? "L",
+  };
+
+  if (idUser) {
+    data.updatedBy = user.value.nama_lengkap;
+  } else {
+    data.createdBy = user.value.nama_lengkap;
+    data.createdAt = new Date().toISOString().slice(0, 19).replace("T", " ");
+  }
+
+  console.log(JSON.stringify(data));
+};
+
+const onDelete = () => {
+  console.log("Delete");
+};
+
+const customLabelJabatan = (option) => {
+  return `${option.nama_divisi} | ${option.nama_bagian} | ${option.nama_jabatan}`;
 };
 
 const openModal = () => {
@@ -41,24 +118,9 @@ const openModal = () => {
 };
 
 const closeModal = () => {
-  modalUser.value.hide();
   formMasterUser.value.reset();
-};
-
-const onEdit = () => {
-  console.log("Edit");
-};
-
-const onDelete = () => {
-  console.log("Delete");
-};
-
-const onApprove = () => {
-  console.log("Approve");
-};
-
-const onView = () => {
-  console.log("View");
+  selectedJabatan.value = null;
+  modalUser.value.hide();
 };
 
 const customBtn = async (id, flag) => {
@@ -95,6 +157,10 @@ const customBtn = async (id, flag) => {
   }
 };
 
+const refreshData = () => {
+  loadMenu();
+};
+
 onMounted(() => {
   loadMenu();
 });
@@ -105,7 +171,7 @@ onMounted(() => {
     :id="'modalUser'"
     ref="modalUser"
     title="Tambah/Edit Master User"
-    size="lg"
+    size="xl"
   >
     <form
       id="formMasterUser"
@@ -114,16 +180,133 @@ onMounted(() => {
     >
       <input type="text" name="idUser" id="idUser" hidden />
       <div class="mb-3">
-        <label>Nama User</label>
-        <input
-          type="text"
-          class="form-control"
-          name="namaUser"
-          id="namaUser"
-          placeholder="Masukkan Nama User"
-          autocomplete="off"
+        <label>Pilih Jabatan</label>
+        <Multiselect
+          v-model="selectedJabatan"
+          :options="dataJabatan"
+          :custom-label="customLabelJabatan"
+          track-by="id_jabatan"
+          placeholder="Pilih Jabatan"
           required
         />
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>Username</label>
+          <input
+            type="text"
+            class="form-control"
+            name="username"
+            id="username"
+            placeholder="Masukkan Username"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Password</label>
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            id="password"
+            placeholder="Masukkan Password *default (123456)"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label>Nama Lengkap</label>
+          <input
+            type="text"
+            class="form-control"
+            name="namaLengkap"
+            id="namaLengkap"
+            placeholder="Masukkan Nama User"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Personal Number</label>
+          <input
+            type="number"
+            class="form-control"
+            name="pn"
+            id="pn"
+            placeholder="Masukkan Personal Number"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>No Telp</label>
+          <input
+            type="number"
+            class="form-control"
+            name="noTelp"
+            id="noTelp"
+            placeholder="Masukkan No Telpon"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Email</label>
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            id="email"
+            placeholder="Masukkan Email"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Unit Kerja</label>
+          <Multiselect
+            v-model="selectedUnitKerja"
+            :options="dataUnitKerja"
+            label="nama_unitkerja"
+            track-by="id_unitkerja"
+            placeholder="Pilih Unit Kerja"
+            required
+          />
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label>Jenis Kelamin</label>
+          <Multiselect
+            v-model="selectedJenisKelamin"
+            :options="dataKelamin"
+            label="jenis"
+            track-by="id"
+            placeholder="Pilih Jenis Kelamin"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label>Alamat</label>
+        <textarea
+          type="text"
+          class="form-control"
+          name="alamat"
+          id="alamat"
+          placeholder="Masukkan Alamat"
+          autocomplete="off"
+          required
+        ></textarea>
       </div>
     </form>
 
@@ -184,8 +367,6 @@ onMounted(() => {
         :columns="columns"
         @edit="onEdit"
         @delete="onDelete"
-        @view="onView"
-        @approve="onApprove"
         @custom="customBtn"
       />
     </div>
