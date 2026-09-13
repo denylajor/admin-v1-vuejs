@@ -13,6 +13,10 @@ import Multiselect from "vue-multiselect";
 
 const loading = ref(false);
 const toast = useToast();
+const usernameValue = ref("");
+const usernameError = ref("");
+const usernameAvailable = ref(false);
+const checkingUsername = ref(false);
 const dataMasterUser = ref([]);
 const dataJabatan = ref([]);
 const dataUnitKerja = ref([]);
@@ -33,6 +37,8 @@ const columns = MasterUserDatatable();
 const modalUser = ref();
 const formMasterUser = ref();
 const user = useSessionUser();
+
+let debounceTimer = null;
 
 const loadMenu = async () => {
   loading.value = true;
@@ -81,32 +87,91 @@ const onEdit = async (id) => {
 };
 
 const handleSubmit = async () => {
-  const formData = new FormData(formMasterUser.value);
-  const idUser = formData.get("idUser");
-  const data = {
-    idJabatan: selectedJabatan.value?.id_jabatan,
-    username: formData.get("username"),
-    password: formData.get("password"),
-    namaLengkap: formData.get("namaLengkap"),
-    pn: formData.get("pn"),
-    noTelp: formData.get("noTelp"),
-    email: formData.get("email"),
-    idUnitKerja: selectedUnitKerja.value?.id_unitkerja ?? 0,
-    jenisKelamin: selectedJenisKelamin.value?.jenis ?? "L",
-  };
+  try {
+    loading.value = true;
+    const formData = new FormData(formMasterUser.value);
+    const idUser = formData.get("idUser");
+    const data = {
+      idJabatan: selectedJabatan.value?.id_jabatan,
+      username: formData.get("username"),
+      password: formData.get("password"),
+      namaLengkap: formData.get("namaLengkap"),
+      pn: formData.get("pn"),
+      noTelp: formData.get("noTelp"),
+      email: formData.get("email"),
+      idUnitKerja: selectedUnitKerja.value?.id_unitkerja ?? 0,
+      jenisKelamin: selectedJenisKelamin.value?.id ?? "L",
+      alamat: formData.get("alamat"),
+    };
 
-  if (idUser) {
-    data.updatedBy = user.value.nama_lengkap;
-  } else {
-    data.createdBy = user.value.nama_lengkap;
-    data.createdAt = new Date().toISOString().slice(0, 19).replace("T", " ");
+    if (idUser) {
+      data.updatedBy = user.value.nama_lengkap;
+    } else {
+      data.createdBy = user.value.nama_lengkap;
+      data.createdAt = new Date().toISOString().slice(0, 19).replace("T", " ");
+    }
+
+    const response = await MasterUserService.submitAddorEdit(idUser, data);
+    toast.success(response.responseMessage);
+  } catch (err) {
+    toast.error("Data gagal disimpan");
+  } finally {
+    closeModal();
+    loading.value = false;
+    refreshData();
   }
-
-  console.log(JSON.stringify(data));
 };
 
-const onDelete = () => {
-  console.log("Delete");
+const cekUsername = (event) => {
+  const value = event.target.value.trim();
+  usernameValue.value = value;
+  usernameError.value = "";
+
+  clearTimeout(debounceTimer);
+
+  debounceTimer = setTimeout(async () => {
+    checkingUsername.value = true;
+    try {
+      const res = await MasterUserService.cekUsername(value);
+
+      if (res.success) {
+        usernameAvailable.value = true;
+      } else {
+        usernameError.value = res.responseMessage;
+        event.target.value = "";
+      }
+    } catch (err) {
+      usernameError.value = "Gagal mengecek username";
+    } finally {
+      checkingUsername.value = false;
+    }
+  }, 500);
+};
+
+const onDelete = async (id) => {
+  const result = await swal.fire({
+    title: "Hapus Data Ini?",
+    text: "Apakah anda yakin ingin menghapus data ini?",
+    icon: "warning",
+    showCancelButton: true,
+  });
+
+  if (!result.isConfirmed) {
+    return;
+  }
+
+  try {
+    loading.value = true;
+    const response = await MasterUserService.deleteUser(id);
+    console.log(response);
+
+    toast.success("Data berhasil dihapus");
+    refreshData();
+  } catch (err) {
+    toast.error("Data gagal dihapus");
+  } finally {
+    loading.value = false;
+  }
 };
 
 const customLabelJabatan = (option) => {
@@ -201,8 +266,16 @@ onMounted(() => {
             id="username"
             placeholder="Masukkan Username"
             autocomplete="off"
+            min="5"
+            @change="cekUsername"
             required
           />
+          <small v-if="checkingUsername" class="text-muted"
+            >Mengecek username...</small
+          >
+          <div v-if="usernameError" class="invalid-feedback d-block">
+            {{ usernameError }}
+          </div>
         </div>
 
         <div class="col-md-6 mb-3">
@@ -211,6 +284,7 @@ onMounted(() => {
             type="password"
             class="form-control"
             name="password"
+            min="8"
             id="password"
             placeholder="Masukkan Password *default (123456)"
             autocomplete="off"

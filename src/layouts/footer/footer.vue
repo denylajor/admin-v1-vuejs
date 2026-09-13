@@ -16,7 +16,8 @@
             Administrator
           </span>
           <small class="text-white-50" style="font-size: 0.75rem">
-            Copyright © 2026 <code>lzrwashere</code>. All rights reserved.
+            Copyright © {{ new Date().getFullYear() }} <code>lzrwashere</code>.
+            All rights reserved.
           </small>
         </div>
       </div>

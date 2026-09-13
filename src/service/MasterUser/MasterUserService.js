@@ -1,7 +1,9 @@
 import { getAllMasterJabatan } from "../../api/MasterJabatan/MasterJabatanApi";
 import { getMasterUnitKerja } from "../../api/MasterUnitKerja/MasterUnitKerjaApi";
 import {
-  createMasterUser,
+  addMasterUser,
+  cekUsername,
+  deleteUser,
   getAllMasterUser,
   getMasterUserById,
   isActiveUser,
@@ -32,7 +34,15 @@ export const MasterUserService = {
       return await updateMasterUser(idUser, data);
     }
 
-    return await createMasterUser(data);
+    return await addMasterUser(data);
+  },
+
+  async cekUsername(username) {
+    return await cekUsername(username);
+  },
+
+  async deleteUser(id) {
+    return await deleteUser(id);
   },
 
   async isActiveUser(id, flag, data) {

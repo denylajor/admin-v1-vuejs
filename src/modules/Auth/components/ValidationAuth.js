@@ -12,8 +12,8 @@ export const ValidationAuth = (form, errors, errorMessage) => {
   if (!form.password) {
     errors.password = "Kata sandi wajib diisi";
     isValid = false;
-  } else if (form.password.length < 5) {
-    errors.password = "Kata sandi minimal 5 karakter";
+  } else if (form.password.length < 6) {
+    errors.password = "Kata sandi minimal 6 karakter";
     isValid = false;
   }
 
