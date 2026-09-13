@@ -28,7 +28,9 @@ api.interceptors.response.use(
       localStorage.removeItem("token-user");
       localStorage.removeItem("user-role");
 
-      window.location.href = "/admin-v1/Auth";
+      if (window.location.pathname !== "/admin-v1/Auth") {
+        window.location.href = "/admin-v1/Auth";
+      }
     }
 
     return Promise.reject(error);

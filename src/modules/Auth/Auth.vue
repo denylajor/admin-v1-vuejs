@@ -3,9 +3,9 @@ import { ref, reactive } from "vue";
 import { useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 import { ValidationAuth } from "./components/ValidationAuth";
-import { login } from "../../api/Auth/AuthApi.js";
 import ButtonLoading from "../../components/Button/ButtonLoading.vue";
 import { setSessionUser, setToken } from "../../composables/useSessionUser.js";
+import { AuthService } from "../../service/Auth/AuthService.js";
 
 const router = useRouter();
 const toast = useToast();
@@ -34,7 +34,7 @@ const handleLogin = async () => {
   errorMessage.value = "";
 
   try {
-    const responseLogin = await login(form.username, form.password);
+    const responseLogin = await AuthService.Login(form.username, form.password);
 
     await new Promise((resolve) => setTimeout(resolve, 500));
     setToken(responseLogin.data.token);
@@ -42,8 +42,9 @@ const handleLogin = async () => {
     toast.success("Login Berhasil! Selamat datang kembali .");
     router.push("/admin-v1/Dashboard");
   } catch (err) {
-    errorMessage.value =
-      "Terjadi kesalahan koneksi server. Silakan coba lagi." + err;
+    const responseData = err.response?.data;
+    const errorMsg = responseData?.responseMessage;
+    errorMessage.value = errorMsg;
   } finally {
     isLoading.value = false;
   }
@@ -240,7 +241,6 @@ const handleForgot = () => {
 
           <!-- Primary Submit Button using Reusable ButtonLoading Component -->
           <ButtonLoading
-            v-on:click="handleLogin"
             type="submit"
             variant="primary"
             :loading="isLoading"
