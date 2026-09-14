@@ -1,16 +1,43 @@
 <script setup>
 import { ref, onMounted } from "vue";
+import { useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 import DataTable from "../../components/DataTable/DataTable.vue";
 import ModernLoading from "../../components/Loading/ModernLoading.vue";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
+import { MasterJabatanService } from "../../service/MasterJabatan/MasterJabatanService.js";
+import { PermissionUserDatatables } from "./components/PermissionUserDatatables.js";
 
+const router = useRouter();
 const loading = ref(false);
 const dataPermissionUser = ref([]);
+const columns = PermissionUserDatatables();
+
+const loadData = async () => {
+  loading.value = true;
+
+  try {
+    const response = await MasterJabatanService.loadDataMasterJabatan();
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    dataPermissionUser.value = response.dataJabatan;
+  } catch (err) {
+    toast.error("Data gagal diambil");
+  } finally {
+    loading.value = false;
+  }
+};
+
+const onView = async (id) => {
+  router.push(`/admin-v1/PermissionUser/SettingPermission/${id}`);
+};
 
 const refreshData = () => {
-  //   loadMenu();
+  loadData();
 };
+
+onMounted(() => {
+  loadData();
+});
 </script>
 
 <template>
@@ -38,15 +65,12 @@ const refreshData = () => {
           <i class="bx bx-menu-alt-left fs-4 text-primary"></i>
         </span>
         <div>
-          <h5 class="mb-0 fw-bold text-dark">List Master Menu</h5>
-          <!-- <small class="text-muted"
-            >Kelola struktur navigasi dan hak akses menu portal</small
-          > -->
+          <h5 class="mb-0 fw-bold text-dark">List Permission User</h5>
         </div>
       </div>
       <span
         class="badge bg-light text-dark border px-3 py-1 fw-semibold rounded-pill"
-        >Total: {{ dataPermissionUser.length }} Menu</span
+        >Total: {{ dataPermissionUser.length }} Jabatan</span
       >
     </div>
 
@@ -54,7 +78,6 @@ const refreshData = () => {
       <DataTableToolbar
         title="Daftar Menu Tersistem"
         badgeText="Admin Portal"
-        @create="openModal"
         @refresh="refreshData"
       />
 
@@ -62,10 +85,7 @@ const refreshData = () => {
         :data="dataPermissionUser"
         :columns="columns"
         title="Export Data Permission User"
-        @edit="onEdit"
-        @delete="onDelete"
         @view="onView"
-        @approve="onApprove"
       />
     </div>
   </div>

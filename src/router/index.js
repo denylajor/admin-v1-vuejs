@@ -12,6 +12,7 @@ import MasterUser from "../modules/MasterUser/MasterUser.vue";
 import Groupuker from "../modules/MasterGroupuker/MasterGroupuker.vue";
 import MasterBagian from "../modules/MasterBagian/MasterBagian.vue";
 import MasterJabatan from "../modules/MasterJabatan/MasterJabatan.vue";
+import SettingPermission from "../modules/PermissionUser/SettingPermission/SettingPermission.vue";
 
 const routes = [
   {
@@ -53,6 +54,11 @@ const routes = [
         path: "PermissionUser",
         name: "PermissionUser",
         component: PermissionUser,
+      },
+      {
+        path: "PermissionUser/SettingPermission/:id",
+        name: "SettingPermissionUser",
+        component: SettingPermission,
       },
       {
         path: "MasterUser",
