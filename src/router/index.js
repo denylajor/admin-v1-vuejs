@@ -56,7 +56,7 @@ const routes = [
         component: PermissionUser,
       },
       {
-        path: "PermissionUser/SettingPermission/:id",
+        path: "PermissionUser/SettingPermission/:id/:flag",
         name: "SettingPermissionUser",
         component: SettingPermission,
       },

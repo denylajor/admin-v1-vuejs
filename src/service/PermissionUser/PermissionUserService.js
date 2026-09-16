@@ -1,17 +1,14 @@
 import {
-  getAllMenuByUser,
-  PermissionUserSetting,
-} from "../../api/PermissionMenu/PermissionMenu";
+  getAllPermissionMenu,
+  updatePermissionUser,
+} from "../../api/PermissionMenu/PermissionMenuApi";
 
 export const PermissionUserService = {
   async PermissionUserSetting(idJabatan) {
-    const [resPermissionUser, resgetAllMenuByUser] = await Promise.all([
-      PermissionUserSetting(),
-      getAllMenuByUser(idJabatan),
-    ]);
-    return {
-      dataAllMenuByUser: resgetAllMenuByUser,
-      dataPermissionUser: resPermissionUser,
-    };
+    return await getAllPermissionMenu(idJabatan);
+  },
+
+  async updatePermissionUser(idJabatan, data) {
+    return await updatePermissionUser(idJabatan, data);
   },
 };

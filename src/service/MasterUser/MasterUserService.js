@@ -11,7 +11,7 @@ import {
 } from "../../api/MasterUser/MasterUserApi";
 
 export const MasterUserService = {
-  async loadDataMasterService() {
+  async loadDataMasterUserService() {
     const [responseMasterUser, responseJabatan, responseUker] =
       await Promise.all([
         getAllMasterUser(),

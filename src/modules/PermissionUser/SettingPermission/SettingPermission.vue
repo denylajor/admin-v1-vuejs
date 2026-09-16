@@ -1,12 +1,16 @@
 <script setup>
 import { useRoute } from "vue-router";
+import { useToast } from "vue-toastification";
 import { ref, onMounted } from "vue";
+import { useSessionUser } from "../../../composables/useSessionUser.js";
 import ModernLoading from "../../../components/Loading/ModernLoading.vue";
 import { PermissionUserService } from "../../../service/PermissionUser/PermissionUserService.js";
-
+const user = useSessionUser();
 const route = useRoute();
+const toast = useToast();
 const loading = ref(false);
 const idJabatan = route.params.id;
+const jabatan = route.params.flag;
 const dataPermissionMenu = ref([]);
 
 const checkAllView = ref(false);
@@ -31,9 +35,10 @@ const loadData = async () => {
   try {
     const response =
       await PermissionUserService.PermissionUserSetting(idJabatan);
-    console.log(response);
+
     await new Promise((resolve) => setTimeout(resolve, 1000));
-    dataPermissionMenu.value = response.dataPermissionUser.data;
+
+    dataPermissionMenu.value = response.data;
   } catch {
     toast.error("Data gagal diambil");
   } finally {
@@ -42,7 +47,51 @@ const loadData = async () => {
 };
 
 const submitForm = async () => {
-  console.log("save");
+  try {
+    loading.value = true;
+    const dataUpdate = [];
+    dataPermissionMenu.value.forEach((parent) => {
+      dataUpdate.push({
+        id_menu: parent.id_menu,
+        perm_view: parent.perm_view,
+        perm_insert: parent.perm_insert,
+        perm_update: parent.perm_update,
+        perm_approv: parent.perm_approv,
+        perm_delete: parent.perm_delete,
+      });
+      if (parent.children) {
+        parent.children.forEach((child) => {
+          dataUpdate.push({
+            id_menu: child.id_menu,
+            perm_view: child.perm_view,
+            perm_insert: child.perm_insert,
+            perm_update: child.perm_update,
+            perm_approv: child.perm_approv,
+            perm_delete: child.perm_delete,
+          });
+        });
+      }
+    });
+
+    const payload = {
+      user: user.value.nama_lengkap,
+      date: new Date().toISOString().slice(0, 19).replace("T", " "),
+      data: dataUpdate,
+    };
+
+    await PermissionUserService.updatePermissionUser(idJabatan, payload);
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    toast.success("Data berhasil diupdate");
+  } catch (err) {
+    toast.error("Data gagal diupdate");
+  } finally {
+    loading.value = false;
+    refreshData();
+  }
+};
+
+const refreshData = () => {
+  loadData();
 };
 
 onMounted(() => {
@@ -74,13 +123,15 @@ onMounted(() => {
           <i class="bx bx-cog fs-4 text-primary"></i>
         </span>
         <div>
-          <h5 class="mb-0 fw-bold text-dark">Setting Permission User</h5>
+          <h5 class="mb-0 fw-bold text-dark">
+            Setting Permission User | {{ jabatan }}
+          </h5>
         </div>
       </div>
     </div>
     <div class="card-body p-4">
       <div class="table-responsive text-nowrap border rounded-3">
-        <form @submit.prevent="submitForm">
+        <form id="" ref="" @submit.prevent="submitForm">
           <table class="table table-bordered mb-0">
             <thead>
               <tr>
@@ -191,6 +242,8 @@ onMounted(() => {
                       type="checkbox"
                       name="checkAllInsert"
                       id="checkAllInsert"
+                      v-model="checkAllInsert"
+                      @change="toggleAll('perm_insert', $event.target.checked)"
                     />
                   </div>
                 </th>
@@ -204,6 +257,8 @@ onMounted(() => {
                       type="checkbox"
                       name="checkAllUpdate"
                       id="checkAllUpdate"
+                      v-model="checkAllUpdate"
+                      @change="toggleAll('perm_update', $event.target.checked)"
                     />
                   </div>
                 </th>
@@ -217,6 +272,8 @@ onMounted(() => {
                       type="checkbox"
                       name="checkAllApprove"
                       id="checkAllApprove"
+                      v-model="checkAllApprove"
+                      @change="toggleAll('perm_approv', $event.target.checked)"
                     />
                   </div>
                 </th>
@@ -230,6 +287,8 @@ onMounted(() => {
                       type="checkbox"
                       name="checkAllDelete"
                       id="checkAllDelete"
+                      v-model="checkAllDelete"
+                      @change="toggleAll('perm_delete', $event.target.checked)"
                     />
                   </div>
                 </th>
@@ -363,8 +422,8 @@ onMounted(() => {
                 <td>
                   <button class="btn btn-primary">Simpan</button>
                   &nbsp;&nbsp;
-                  <button @click="$router.go(-1)" class="btn btn-danger">
-                    Cancel
+                  <button @click="$router.go(-1)" class="btn btn-warning">
+                    <b>Kembali</b>
                   </button>
                 </td>
               </tr>

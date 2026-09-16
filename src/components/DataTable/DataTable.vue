@@ -58,7 +58,10 @@ const handleTableActionClick = (event) => {
   } else if (customBtn) {
     const id = customBtn.getAttribute("data-id");
     const flag = customBtn.getAttribute("data-flag");
-    emit("custom", id, flag, event);
+    const x = customBtn.getAttribute("data-x");
+    const y = customBtn.getAttribute("data-y");
+    const z = customBtn.getAttribute("data-z");
+    emit("custom", id, flag, x, y, z, event);
   }
 };
 

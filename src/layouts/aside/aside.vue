@@ -2,7 +2,7 @@
 import { ref, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
-import { getPermissionMenu } from "../../api/PermissionMenu/PermissionMenu";
+import { getPermissionMenu } from "../../api/PermissionMenu/PermissionMenuApi.js";
 import swal from "../../components/Swal/swal";
 import {
   clearSessionUser,
@@ -67,21 +67,10 @@ const isOpen = (menuKey) => {
   return openMenus.value.includes(menuKey);
 };
 
-// const toggleSidebarCollapse = () => {
-//   const html = document.documentElement;
-//   if (html.classList.contains("layout-menu-collapsed")) {
-//     html.classList.remove("layout-menu-collapsed");
-//   } else {
-//     html.classList.add("layout-menu-collapsed");
-//   }
-// };
-
 watch(
   () => route.path,
   (newPath) => {
     activeItem.value = newPath;
-
-    // Buka parent yang memiliki child sesuai route
     parentMenu.value.forEach((parent) => {
       if (parent.children?.some((child) => child.url_menu === newPath)) {
         if (!openMenus.value.includes(parent.id_menu)) {
@@ -162,7 +151,7 @@ onMounted(() => {
         >
           <div class="d-flex align-items-center">
             <i class="menu-icon tf-icons bx bx-home"></i>
-            <div>Dashboard CRO</div>
+            <div>Dashboard</div>
           </div>
           <span
             class="badge bg-danger rounded-pill px-2 py-1"
@@ -172,7 +161,6 @@ onMounted(() => {
         </RouterLink>
       </li>
 
-      <!-- Section: Master Data -->
       <li class="menu-header small text-uppercase">
         <span class="menu-header-text">Menu</span>
       </li>
@@ -216,6 +204,26 @@ onMounted(() => {
             </RouterLink>
           </li>
         </ul>
+      </li>
+
+      <li class="menu-header small text-uppercase">
+        <span class="menu-header-text">Setting</span>
+      </li>
+
+      <li
+        class="menu-item"
+        :class="{ active: activeItem === '/admin-v1/Dashboard' }"
+      >
+        <RouterLink
+          to="/admin-v1/Dashboard"
+          @click="setActive('/admin-v1/Dashboard')"
+          class="menu-link d-flex justify-content-between align-items-center"
+        >
+          <div class="d-flex align-items-center">
+            <i class="menu-icon tf-icons bx bx-user"></i>
+            <div>Profile</div>
+          </div>
+        </RouterLink>
       </li>
 
       <!-- <li

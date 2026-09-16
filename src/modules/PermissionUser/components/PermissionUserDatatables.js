@@ -1,4 +1,4 @@
-import { ActionButton } from "../../../components/Button/ActionButton";
+import { CustomButton } from "../../../components/Button/CustomButton";
 
 export const PermissionUserDatatables = () => {
   return [
@@ -33,7 +33,13 @@ export const PermissionUserDatatables = () => {
       render(data, type, row) {
         return `
         <div class="table-actions-group">
-            ${ActionButton({ id: row.id_jabatan, icon: "bx bx-cog", className: "view", title: "Atur Permission User" })}
+            ${CustomButton({
+              id: row.id_jabatan,
+              color: "primary",
+              icon: "bx bx-cog",
+              title: "Atur Permission User",
+              flag: `${row.nama_jabatan}`,
+            })}
         </div>
         `;
       },

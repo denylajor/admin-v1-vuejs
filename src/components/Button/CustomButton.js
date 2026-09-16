@@ -7,6 +7,9 @@ export const CustomButton = ({
   title = "Action",
   className = "",
   flag = "",
+  x = "",
+  y = "",
+  z = "",
 }) => {
   const buttonColor = CustomButtonColor[color] || CustomButtonColor.secondary;
 
@@ -16,6 +19,9 @@ export const CustomButton = ({
       class="btn table-action-btn action-btn-custom btn-custom ${className}"
       data-id="${id}"
       data-flag="${flag}"
+      data-x="${x}"
+      data-y="${y}"
+      data-z="${z}"
       style="
         --custom-color: ${buttonColor.color};
         --custom-hover-color: ${buttonColor.hoverColor};

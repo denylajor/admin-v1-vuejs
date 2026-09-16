@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 import swal from "../../components/Swal/swal.js";
 import DataTable from "../../components/DataTable/DataTable.vue";
@@ -10,7 +11,9 @@ import { MasterUserDatatable } from "./components/MasterUserDatatables.js";
 import { useSessionUser } from "../../composables/useSessionUser.js";
 import Modal from "../../components/Modal/Modal.vue";
 import Multiselect from "vue-multiselect";
+import { RoleUser } from "../../middleware/RoleUser/RoleUser.js";
 
+const route = useRoute();
 const loading = ref(false);
 const toast = useToast();
 const usernameValue = ref("");
@@ -44,7 +47,9 @@ const loadMenu = async () => {
   loading.value = true;
 
   try {
-    const response = await MasterUserService.loadDataMasterService();
+    //TODO: BUAT API UNTUK ROLE USER PER MENU
+    const response = await MasterUserService.loadDataMasterUserService();
+    await RoleUser.cekPermissionMenu(route.path);
     await new Promise((resolve) => setTimeout(resolve, 1000));
     dataMasterUser.value = response.dataUser;
     dataJabatan.value = response.dataJabatan;
@@ -163,7 +168,6 @@ const onDelete = async (id) => {
   try {
     loading.value = true;
     const response = await MasterUserService.deleteUser(id);
-    console.log(response);
 
     toast.success("Data berhasil dihapus");
     refreshData();

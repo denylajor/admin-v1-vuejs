@@ -9,6 +9,7 @@ import { MasterJabatanService } from "../../service/MasterJabatan/MasterJabatanS
 import { PermissionUserDatatables } from "./components/PermissionUserDatatables.js";
 
 const router = useRouter();
+const toast = useToast();
 const loading = ref(false);
 const dataPermissionUser = ref([]);
 const columns = PermissionUserDatatables();
@@ -29,6 +30,10 @@ const loadData = async () => {
 
 const onView = async (id) => {
   router.push(`/admin-v1/PermissionUser/SettingPermission/${id}`);
+};
+
+const customBtn = async (id, flag) => {
+  router.push(`/admin-v1/PermissionUser/SettingPermission/${id}/${flag}`);
 };
 
 const refreshData = () => {
@@ -86,6 +91,7 @@ onMounted(() => {
         :columns="columns"
         title="Export Data Permission User"
         @view="onView"
+        @custom="customBtn"
       />
     </div>
   </div>

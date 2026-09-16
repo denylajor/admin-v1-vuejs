@@ -1,9 +1,17 @@
 <script setup>
 import { ref, computed } from "vue";
-import { useSessionUser } from "../../composables/useSessionUser";
+import { useRoute, useRouter } from "vue-router";
+import { useToast } from "vue-toastification";
+import {
+  useSessionUser,
+  clearSessionUser,
+} from "../../composables/useSessionUser";
+import swal from "../../components/Swal/swal";
 
 const unreadAlerts = ref(3);
 const user = useSessionUser();
+const router = useRouter();
+const toast = useToast();
 
 const greeting = computed(() => {
   const hour = new Date().getHours();
@@ -26,6 +34,24 @@ const toggleSidebar = () => {
   if (wrapper) wrapper.classList.toggle("layout-menu-expanded");
   if (html) html.classList.toggle("layout-menu-expanded");
   if (body) body.classList.toggle("layout-menu-expanded");
+};
+
+const logout = async () => {
+  const result = await swal.fire({
+    title: "Logout?",
+    text: "Apakah anda yakin ingin keluar dari  aplikasi ?",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Ya, Logout",
+    cancelButtonText: "Batal",
+  });
+
+  if (result.isConfirmed) {
+    clearSessionUser();
+    toast.success("Logout Berhasil! Sampai jumpa . . .");
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    router.push("/admin-v1/Auth");
+  }
 };
 </script>
 
@@ -199,8 +225,10 @@ const toggleSidebar = () => {
                     />
                   </div>
                   <div class="flex-grow-1">
-                    <span class="fw-bold d-block text-dark">Bambang S.</span>
-                    <small class="text-muted">Chief Risk Officer</small>
+                    <span class="fw-bold d-block text-dark">{{
+                      user.nama_lengkap
+                    }}</span>
+                    <small class="text-muted">{{ user.nama_jabatan }}</small>
                   </div>
                 </div>
               </a>
@@ -209,43 +237,23 @@ const toggleSidebar = () => {
               <div class="dropdown-divider my-1"></div>
             </li>
             <li>
-              <a
-                class="dropdown-item px-3 py-2 d-flex align-items-center"
-                href="#"
-              >
+              <button class="dropdown-item px-3 py-2 d-flex align-items-center">
                 <i class="bx bx-user me-2 text-primary fs-5"></i>
-                <span>Profil CRO</span>
-              </a>
+                <span>Profile</span>
+              </button>
             </li>
-            <li>
-              <a
-                class="dropdown-item px-3 py-2 d-flex align-items-center"
-                href="#"
-              >
-                <i class="bx bx-shield-check me-2 text-success fs-5"></i>
-                <span>Otorisasi & Kewenangan</span>
-              </a>
-            </li>
-            <li>
-              <a
-                class="dropdown-item px-3 py-2 d-flex align-items-center"
-                href="#"
-              >
-                <i class="bx bx-cog me-2 text-secondary fs-5"></i>
-                <span>Pengaturan Akun</span>
-              </a>
-            </li>
+
             <li>
               <div class="dropdown-divider my-1"></div>
             </li>
             <li>
-              <a
+              <button
                 class="dropdown-item px-3 py-2 d-flex align-items-center text-danger fw-semibold"
-                href="auth-login-basic.html"
+                @click="logout"
               >
                 <i class="bx bx-power-off me-2 fs-5"></i>
                 <span>Keluar (Log Out)</span>
-              </a>
+              </button>
             </li>
           </ul>
         </li>
