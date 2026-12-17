@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, watch } from "vue";
+import { ref, onMounted, onBeforeUnmount, watch, nextTick } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useToast } from "vue-toastification";
 import { getPermissionMenu } from "../../api/PermissionMenu/PermissionMenuApi.js";
@@ -8,6 +8,7 @@ import {
   clearSessionUser,
   useSessionUser,
 } from "../../composables/useSessionUser.js";
+import { setMenuPermissions } from "../../composables/usePermission.js";
 
 const route = useRoute();
 const router = useRouter();
@@ -17,9 +18,31 @@ const activeItem = ref(route.path);
 const openMenus = ref([]);
 
 const parentMenu = ref([]);
+const menuInnerRef = ref(null);
+const isUserCardHidden = ref(false);
+const isUserCardExpanded = ref(false);
+const isMenuOverflowing = ref(false);
+
+const updateSidebarCardVisibility = () => {
+  const height = window.innerHeight;
+  const el = menuInnerRef.value;
+  const overflowing = el ? el.scrollHeight > el.clientHeight + 4 : false;
+  isMenuOverflowing.value = overflowing;
+
+  // Sembunyikan card user saat viewport pendek (misalnya browser di-zoom in)
+  // atau saat zoom > 100% dan daftar menu melebihi tinggi sidebar
+  const shouldHide =
+    height < 680 || (window.devicePixelRatio > 1.1 && overflowing);
+  isUserCardHidden.value = shouldHide;
+
+  if (!shouldHide) {
+    isUserCardExpanded.value = false;
+  }
+};
 
 const loadMenu = async () => {
   const response = await getPermissionMenu(user.value.id_jabatan);
+  setMenuPermissions(response.data || []);
 
   parentMenu.value = response.data.filter((menu) => menu.url_menu === "#");
 
@@ -61,6 +84,7 @@ const toggleSubmenu = (menuKey) => {
   } else {
     openMenus.value.push(menuKey);
   }
+  nextTick(updateSidebarCardVisibility);
 };
 
 const isOpen = (menuKey) => {
@@ -101,7 +125,15 @@ const handleLogout = async () => {
 };
 
 onMounted(() => {
-  loadMenu();
+  loadMenu().then(() => {
+    nextTick(updateSidebarCardVisibility);
+  });
+  updateSidebarCardVisibility();
+  window.addEventListener("resize", updateSidebarCardVisibility);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", updateSidebarCardVisibility);
 });
 </script>
 
@@ -139,7 +171,7 @@ onMounted(() => {
 
     <div class="menu-inner-shadow"></div>
 
-    <ul class="menu-inner py-2">
+    <ul ref="menuInnerRef" class="menu-inner py-2">
       <li
         class="menu-item"
         :class="{ active: activeItem === '/admin-v1/Dashboard' }"
@@ -272,8 +304,21 @@ onMounted(() => {
       </li> -->
 
       <!-- User Profile & Logout Bottom Fixed Card -->
-      <li class="list-unstyled mt-auto pt-3 pb-2 px-2 sticky-bottom">
-        <div class="bgi-sidebar-user-card">
+      <li
+        v-if="!isUserCardHidden || isUserCardExpanded"
+        class="list-unstyled mt-auto pt-3 pb-2 px-2 bgi-sidebar-user-card-wrapper"
+        :class="{ 'sticky-bottom': !isMenuOverflowing && !isUserCardHidden }"
+      >
+        <div class="bgi-sidebar-user-card position-relative">
+          <button
+            v-if="isUserCardHidden"
+            type="button"
+            @click="isUserCardExpanded = false"
+            class="btn btn-sm position-absolute top-0 end-0 m-1 text-white-50 p-1 lh-1"
+            title="Perkecil Card User"
+          >
+            <i class="bx bx-chevron-down fs-5"></i>
+          </button>
           <div class="d-flex align-items-center gap-3">
             <div class="position-relative flex-shrink-0">
               <img
@@ -320,8 +365,58 @@ onMounted(() => {
           </button>
         </div>
       </li>
+
+      <!-- Compact Mini Bar saat Zoom / Card Disembunyikan -->
+      <li v-else class="list-unstyled mt-auto pt-2 pb-2 px-2">
+        <div class="bgi-sidebar-mini-bar d-flex align-items-center gap-2">
+          <button
+            type="button"
+            @click="isUserCardExpanded = true"
+            class="btn bgi-mini-user-btn d-flex align-items-center gap-2 flex-grow-1 overflow-hidden text-start"
+            :title="`${user.nama_lengkap} (${user.nama_jabatan})`"
+          >
+            <img
+              src="/assets/img/avatars/1.png"
+              alt="Profile Avatar"
+              class="rounded-circle border border-warning flex-shrink-0"
+              style="width: 24px; height: 24px; object-fit: cover"
+            />
+            <span class="text-white text-truncate fw-semibold" style="font-size: 0.76rem">
+              {{ user.nama_lengkap }}
+            </span>
+            <i class="bx bx-chevron-up text-warning ms-auto flex-shrink-0"></i>
+          </button>
+
+          <button
+            type="button"
+            @click="handleLogout"
+            class="btn bgi-logout-btn btn-sm d-flex align-items-center justify-content-center px-2 py-1 flex-shrink-0"
+            title="Keluar / Logout"
+          >
+            <i class="bx bx-log-out-circle fs-6"></i>
+          </button>
+        </div>
+      </li>
     </ul>
   </aside>
 </template>
 
-<style scoped></style>
+<style scoped>
+.bgi-sidebar-mini-bar {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 0.3rem 0.4rem;
+}
+
+.bgi-mini-user-btn {
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0.25rem;
+}
+
+.bgi-mini-user-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+</style>

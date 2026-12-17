@@ -1,6 +1,6 @@
 import { CustomButton } from "../../../components/Button/CustomButton";
 
-export const PermissionUserDatatables = () => {
+export const PermissionUserDatatables = (permissions) => {
   return [
     {
       data: null,
@@ -31,17 +31,18 @@ export const PermissionUserDatatables = () => {
       searchable: false,
       className: "text-center",
       render(data, type, row) {
-        return `
-        <div class="table-actions-group">
-            ${CustomButton({
+        const perm = permissions?.value ?? permissions ?? {};
+        const button = perm.canUpdate
+          ? CustomButton({
               id: row.id_jabatan,
               color: "primary",
               icon: "bx bx-cog",
               title: "Atur Permission User",
               flag: `${row.nama_jabatan}`,
-            })}
-        </div>
-        `;
+            })
+          : "";
+
+        return `<div class="table-actions-group">${button}</div>`;
       },
     },
   ];

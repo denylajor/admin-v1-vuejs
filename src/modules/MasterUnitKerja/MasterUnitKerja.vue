@@ -9,13 +9,19 @@ import Modal from "../../components/Modal/Modal.vue";
 import Multiselect from "vue-multiselect";
 import swal from "../../components/Swal/swal.js";
 import { useSessionUser } from "../../composables/useSessionUser.js";
+import {
+  useMenuPermission,
+  usePermissionKey,
+} from "../../composables/usePermission.js";
 import { MasterUnitkerjaService } from "../../service/MasterUnitkerja/MasterUnitkerjaService.js";
 
 const toast = useToast();
 const user = useSessionUser();
 const loading = ref(false);
 const dataMasterUnitKerja = ref([]);
-const columns = MasterUnitKerjaDatatable();
+const permissions = useMenuPermission();
+const permissionKey = usePermissionKey(permissions);
+const columns = MasterUnitKerjaDatatable(permissions);
 const modalUnitKerja = ref();
 const formMasterUnitKerja = ref();
 const groupUker = ref([]);
@@ -71,6 +77,7 @@ const handleSubmit = async () => {
 };
 
 const onEdit = async (id) => {
+  if (!permissions.value.canUpdate) return;
   try {
     const response = await MasterUnitkerjaService.getEditData(id);
     openModal();
@@ -88,6 +95,7 @@ const onEdit = async (id) => {
 };
 
 const onDelete = async (id) => {
+  if (!permissions.value.canDelete) return;
   const result = await swal.fire({
     title: "Hapus Data Ini?",
     text: "Apakah anda yakin ingin menghapus data ini ?",
@@ -236,13 +244,14 @@ onMounted(() => {
       <DataTableToolbar
         title="Daftar Menu Tersistem"
         badgeText="Admin Portal"
-        :showCreate="true"
+        :showCreate="permissions.canInsert"
         createText="Tambah Unit Kerja"
         @create="openModal"
         @refresh="refreshData"
       />
 
       <DataTable
+        :key="permissionKey"
         :data="dataMasterUnitKerja"
         :columns="columns"
         title="Export Data Master Unit Kerja"

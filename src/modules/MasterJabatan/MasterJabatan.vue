@@ -7,6 +7,10 @@ import ModernLoading from "../../components/Loading/ModernLoading.vue";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import Modal from "../../components/Modal/Modal.vue";
 import { useSessionUser } from "../../composables/useSessionUser.js";
+import {
+  useMenuPermission,
+  usePermissionKey,
+} from "../../composables/usePermission.js";
 import swal from "../../components/Swal/swal.js";
 
 import { MasterJabatanDatatable } from "./components/MasterJabatanDatatable.js";
@@ -20,7 +24,9 @@ const formMasterJabatan = ref();
 const dataMasterJabatan = ref([]);
 const dataBagian = ref([]);
 const selectBagian = ref(null);
-const columns = MasterJabatanDatatable();
+const permissions = useMenuPermission();
+const permissionKey = usePermissionKey(permissions);
+const columns = MasterJabatanDatatable(permissions);
 
 const loadData = async () => {
   loading.value = true;
@@ -72,6 +78,7 @@ const handleSubmit = async () => {
 };
 
 const onEdit = async (id) => {
+  if (!permissions.value.canUpdate) return;
   try {
     const response = await MasterJabatanService.getEditData(id);
     openModal();
@@ -88,6 +95,7 @@ const onEdit = async (id) => {
 };
 
 const onDelete = async (id) => {
+  if (!permissions.value.canDelete) return;
   const result = await swal.fire({
     title: "Hapus Data Ini?",
     text: "Apakah anda yakin ingin menghapus data ini?",
@@ -218,13 +226,14 @@ onMounted(() => {
       <DataTableToolbar
         title="Daftar Master Jabatan"
         badgeText="Admin Portal"
-        :showCreate="true"
+        :showCreate="permissions.canInsert"
         createText="Tambah Jabatan Baru"
         @create="openModal"
         @refresh="refreshData"
       />
 
       <DataTable
+        :key="permissionKey"
         :data="dataMasterJabatan"
         :columns="columns"
         title="Export Data Master Jabatan"

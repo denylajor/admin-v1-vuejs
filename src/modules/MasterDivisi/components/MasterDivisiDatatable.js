@@ -1,6 +1,6 @@
 import { ActionButton } from "../../../components/Button/ActionButton";
 
-export const MasterDivisiDatatable = () => {
+export const MasterDivisiDatatable = (permissions) => {
   return [
     {
       data: null,
@@ -29,14 +29,27 @@ export const MasterDivisiDatatable = () => {
       className: "text-center",
 
       render(data, type, row) {
-        // ${ActionButton({ id: row.id_menu, icon: "bx bx-show", className: "view", title: "Lihat Detail Menu" })}
-        // ${ActionButton({ id: row.id_menu, icon: "bx bx-check-circle", className: "approve", title: "Approve" })}
-        return `
-          <div class="table-actions-group">
-            ${ActionButton({ id: row.id_divisi, icon: "bx bx-edit-alt", className: "edit", title: "Edit Data Divisi" })}
-            ${ActionButton({ id: row.id_divisi, icon: "bx bx-trash", className: "delete", title: "Hapus Data Divisi" })}
-          </div>
-        `;
+        const perm = permissions?.value ?? permissions ?? {};
+        const buttons = [
+          perm.canUpdate
+            ? ActionButton({
+                id: row.id_divisi,
+                icon: "bx bx-edit-alt",
+                className: "edit",
+                title: "Edit Data Divisi",
+              })
+            : "",
+          perm.canDelete
+            ? ActionButton({
+                id: row.id_divisi,
+                icon: "bx bx-trash",
+                className: "delete",
+                title: "Hapus Data Divisi",
+              })
+            : "",
+        ].join("");
+
+        return `<div class="table-actions-group">${buttons}</div>`;
       },
     },
   ];

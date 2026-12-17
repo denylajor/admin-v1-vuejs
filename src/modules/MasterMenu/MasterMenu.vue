@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, computed, onMounted } from "vue";
 import { useToast } from "vue-toastification";
 import Multiselect from "vue-multiselect";
 import DataTable from "../../components/DataTable/DataTable.vue";
@@ -9,6 +9,7 @@ import { MasterMenuDatatable } from "./components/MasterMenuDatatable.js";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import Modal from "../../components/Modal/Modal.vue";
 import { useSessionUser } from "../../composables/useSessionUser.js";
+import { useMenuPermission } from "../../composables/usePermission.js";
 import swal from "../../components/Swal/swal.js";
 
 const toast = useToast();
@@ -18,8 +19,13 @@ const parentMenu = ref([]);
 const selectedParent = ref(null);
 const formMasterMenu = ref();
 const user = useSessionUser();
+const permissions = useMenuPermission();
+const permissionKey = computed(
+  () =>
+    `${permissions.value.canView}-${permissions.value.canInsert}-${permissions.value.canUpdate}-${permissions.value.canDelete}-${permissions.value.canApprove}`,
+);
 const modalMenu = ref();
-const columns = MasterMenuDatatable();
+const columns = MasterMenuDatatable(permissions);
 
 const loadMenu = async () => {
   loading.value = true;
@@ -38,6 +44,7 @@ const loadMenu = async () => {
 };
 
 const onEdit = async (id) => {
+  if (!permissions.value.canUpdate) return;
   try {
     const response = await MasterMenuService.getEditData(id);
     openModal();
@@ -53,6 +60,7 @@ const onEdit = async (id) => {
 };
 
 const onDelete = async (id) => {
+  if (!permissions.value.canDelete) return;
   const result = await swal.fire({
     title: "Hapus Data Ini?",
     text: "Apakah anda yakin ingin menghapus data ini?",
@@ -114,14 +122,17 @@ const handleSubmit = async () => {
 };
 
 const onView = (id) => {
+  if (!permissions.value.canView) return;
   toast.info(`Menampilkan detail untuk menu ID: ${id}`);
 };
 
 const onApprove = (id) => {
+  if (!permissions.value.canApprove) return;
   toast.success(`Berhasil menyetujui menu ID: ${id}`);
 };
 
 const openModal = () => {
+  if (!permissions.value.canInsert && !permissions.value.canUpdate) return;
   modalMenu.value.show();
 };
 
@@ -280,13 +291,14 @@ onMounted(() => {
       <DataTableToolbar
         title="Daftar Menu Tersistem"
         badgeText="Admin Portal"
-        :showCreate="true"
+        :showCreate="permissions.canInsert"
         createText="Tambah Menu Baru"
         @create="openModal"
         @refresh="refreshData"
       />
 
       <DataTable
+        :key="permissionKey"
         :data="dataMasterMenu"
         :columns="columns"
         title="Export Data Master Menu"

@@ -26,7 +26,7 @@ const emit = defineEmits(["create", "refresh"]);
 
 <template>
   <div
-    class="datatable-toolbar-wrapper d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 p-3 rounded-3"
+    class="datatable-toolbar-wrapper d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 p-2 px-3 rounded-2"
   >
     <!-- <div class="d-flex align-items-center gap-2">
       <div v-if="title" class="d-flex align-items-center gap-2">
@@ -51,20 +51,20 @@ const emit = defineEmits(["create", "refresh"]);
     <!-- <div class="d-flex align-items-center gap-2 ms-auto"> -->
     <div class="d-flex align-items-center gap-2">
       <button
-        class="btn btn-modern-refresh d-flex align-items-center gap-1 px-3 py-2"
+        class="btn btn-modern-refresh d-flex align-items-center gap-1 px-2 py-1"
         @click="$emit('refresh')"
         title="Muat Ulang Data"
       >
-        <i class="bx bx-refresh fs-5 icon-refresh"></i>
+        <i class="bx bx-refresh fs-6 icon-refresh"></i>
         <span>Refresh</span>
       </button>
 
       <button
         v-if="showCreate"
-        class="btn btn-modern-create d-flex align-items-center gap-2 px-4 py-2 shadow-sm"
+        class="btn btn-modern-create d-flex align-items-center gap-1 px-3 py-1"
         @click="$emit('create')"
       >
-        <i class="bx bx-plus-circle fs-5"></i>
+        <i class="bx bx-plus-circle fs-6"></i>
         <span class="fw-semibold">{{ createText }}</span>
       </button>
     </div>
@@ -73,9 +73,9 @@ const emit = defineEmits(["create", "refresh"]);
 
 <style scoped>
 .datatable-toolbar-wrapper {
-  background: linear-gradient(145deg, #f8fafc 0%, #ffffff 100%);
+  background: #f8fafc;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 2px 6px rgba(0, 58, 112, 0.03);
+  box-shadow: none;
 }
 
 .toolbar-icon-badge {
@@ -99,10 +99,10 @@ const emit = defineEmits(["create", "refresh"]);
   background: #ffffff;
   border: 1px solid #cbd5e1;
   color: #475569;
-  border-radius: 10px;
-  font-size: 0.88rem;
+  border-radius: 7px;
+  font-size: 0.78rem;
   font-weight: 600;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
 .btn-modern-refresh:hover {
@@ -120,10 +120,10 @@ const emit = defineEmits(["create", "refresh"]);
   background: linear-gradient(135deg, #003a70 0%, #0056b3 100%);
   border: none;
   color: #ffffff;
-  border-radius: 10px;
-  font-size: 0.88rem;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(0, 58, 112, 0.25) !important;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  transition: all 0.2s ease;
+  box-shadow: none !important;
 }
 
 .btn-modern-create:hover {

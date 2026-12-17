@@ -9,6 +9,10 @@ import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import { MasterUserService } from "../../service/MasterUser/MasterUserService.js";
 import { MasterUserDatatable } from "./components/MasterUserDatatables.js";
 import { useSessionUser } from "../../composables/useSessionUser.js";
+import {
+  useMenuPermission,
+  usePermissionKey,
+} from "../../composables/usePermission.js";
 import Modal from "../../components/Modal/Modal.vue";
 import Multiselect from "vue-multiselect";
 import { RoleUser } from "../../middleware/RoleUser/RoleUser.js";
@@ -36,7 +40,9 @@ const dataKelamin = ref([
 const selectedUnitKerja = ref(null);
 const selectedJabatan = ref(null);
 const selectedJenisKelamin = ref(null);
-const columns = MasterUserDatatable();
+const permissions = useMenuPermission();
+const permissionKey = usePermissionKey(permissions);
+const columns = MasterUserDatatable(permissions);
 const modalUser = ref();
 const formMasterUser = ref();
 const user = useSessionUser();
@@ -62,6 +68,7 @@ const loadMenu = async () => {
 };
 
 const onEdit = async (id) => {
+  if (!permissions.value.canUpdate) return;
   try {
     const response = await MasterUserService.getEditData(id);
     openModal();
@@ -154,6 +161,7 @@ const cekUsername = (event) => {
 };
 
 const onDelete = async (id) => {
+  if (!permissions.value.canDelete) return;
   const result = await swal.fire({
     title: "Hapus Data Ini?",
     text: "Apakah anda yakin ingin menghapus data ini?",
@@ -433,13 +441,14 @@ onMounted(() => {
       <DataTableToolbar
         title="Daftar Master User"
         badgeText="Admin Portal"
-        :showCreate="true"
+        :showCreate="permissions.canInsert"
         createText="Tambah User Baru"
         @create="openModal"
         @refresh="refreshData"
       />
 
       <DataTable
+        :key="permissionKey"
         title="Export Data Master User"
         :data="dataMasterUser"
         :columns="columns"

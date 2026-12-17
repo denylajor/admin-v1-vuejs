@@ -95,9 +95,9 @@ const options = computed(() => ({
   },
 
   dom:
-    "<'row align-items-center justify-content-between pb-3 mb-3 gap-3 gap-md-0'<'col-12 col-md-auto d-flex flex-wrap align-items-center gap-2'lB><'col-12 col-md-auto d-flex justify-content-md-end mt-2 mt-md-0'f>>" +
-    "<'row mb-3'<'col-12'<'modern-table-bordered-wrapper table-responsive'tr>>>" +
-    "<'row align-items-center justify-content-between pt-2 mt-1 gap-3 gap-md-0'<'col-12 col-md-6 text-center text-md-start'i><'col-12 col-md-6 d-flex justify-content-center justify-content-md-end'p>>",
+    "<'row align-items-center justify-content-between pb-2 mb-2 gap-2 gap-md-0'<'col-12 col-md-auto d-flex flex-wrap align-items-center gap-2'lB><'col-12 col-md-auto d-flex justify-content-md-end mt-1 mt-md-0'f>>" +
+    "<'row mb-2'<'col-12'<'modern-table-bordered-wrapper table-responsive'tr>>>" +
+    "<'row align-items-center justify-content-between pt-2 mt-0 gap-2 gap-md-0'<'col-12 col-md-6 text-center text-md-start'i><'col-12 col-md-6 d-flex justify-content-center justify-content-md-end'p>>",
 
   buttons: [
     {
@@ -145,11 +145,11 @@ const options = computed(() => ({
 
 /* Outer Bordered Table Wrapper */
 .modern-table-bordered-wrapper {
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 12px !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
-  box-shadow: 0 4px 18px rgba(0, 58, 112, 0.05) !important;
+  box-shadow: none !important;
   background-color: #ffffff !important;
 }
 
@@ -163,17 +163,17 @@ const options = computed(() => ({
 
 /* Table Header */
 .modern-bgi-datatable thead th {
-  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
-  color: #003a70 !important;
+  background: #f8fafc !important;
+  color: #475569 !important;
   font-weight: 700 !important;
-  font-size: 0.82rem !important;
+  font-size: 0.72rem !important;
   text-transform: uppercase !important;
-  letter-spacing: 0.6px !important;
-  border-bottom: 2px solid #cbd5e1 !important;
+  letter-spacing: 0.4px !important;
+  border-bottom: 1px solid #cbd5e1 !important;
   border-top: none !important;
-  border-right: 1px solid #cbd5e1 !important;
+  border-right: 1px solid #e2e8f0 !important;
   border-left: none !important;
-  padding: 1.1rem 1.25rem !important;
+  padding: 0.55rem 0.75rem !important;
   white-space: nowrap !important;
   vertical-align: middle !important;
 }
@@ -206,8 +206,8 @@ const options = computed(() => ({
 
 /* Table Body Cells */
 .modern-bgi-datatable tbody td {
-  /* padding: 1rem 1.25rem !important; */
-  font-size: 0.88rem !important;
+  padding: 0.45rem 0.75rem !important;
+  font-size: 0.8rem !important;
   font-weight: 500 !important;
   color: #334155 !important;
   border-bottom: 1px solid #e2e8f0 !important;
@@ -244,12 +244,8 @@ const options = computed(() => ({
 
 .modern-bgi-datatable tbody tr:hover > *,
 .modern-bgi-datatable tbody tr:hover {
-  background-color: rgba(0, 58, 112, 0.055) !important;
-  color: #003a70 !important;
-}
-
-.modern-bgi-datatable tbody tr:hover td:first-child {
-  box-shadow: inset 4px 0 0 #003a70 !important;
+  background-color: rgba(0, 58, 112, 0.035) !important;
+  color: #0f172a !important;
 }
 
 /* ========================================================
@@ -257,48 +253,48 @@ const options = computed(() => ({
 ======================================================== */
 /* Search Filter Box */
 .dataTables_wrapper .dataTables_filter input {
-  border-radius: 10px !important;
+  border-radius: 7px !important;
   border: 1px solid #cbd5e1 !important;
-  padding: 0.5rem 1.1rem 0.5rem 2.4rem !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+  padding: 0.32rem 0.75rem 0.32rem 2rem !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
   background-repeat: no-repeat !important;
-  background-position: 0.85rem center !important;
-  font-size: 0.88rem !important;
+  background-position: 0.68rem center !important;
+  font-size: 0.78rem !important;
   color: #1e293b !important;
   background-color: #f8fafc !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03) !important;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  width: 260px !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+  width: 200px !important;
 }
 
 .dataTables_wrapper .dataTables_filter input:focus {
   border-color: #003a70 !important;
   background-color: #ffffff !important;
-  box-shadow: 0 0 0 4px rgba(0, 58, 112, 0.12) !important;
+  box-shadow: 0 0 0 3px rgba(0, 58, 112, 0.08) !important;
   outline: none !important;
-  width: 310px !important;
+  width: 230px !important;
 }
 
 /* Length Select Dropdown */
 .dataTables_wrapper .dataTables_length label {
-  font-size: 0.86rem !important;
-  font-weight: 600 !important;
-  color: #475569 !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+  color: #64748b !important;
   display: flex !important;
   align-items: center !important;
-  gap: 0.5rem !important;
+  gap: 0.4rem !important;
 }
 
 .dataTables_wrapper .dataTables_length select {
-  border-radius: 8px !important;
+  border-radius: 7px !important;
   border: 1px solid #cbd5e1 !important;
-  padding: 0.42rem 2.2rem 0.42rem 0.85rem !important;
-  font-size: 0.86rem !important;
+  padding: 0.28rem 1.8rem 0.28rem 0.6rem !important;
+  font-size: 0.78rem !important;
   font-weight: 600 !important;
   color: #003a70 !important;
   background-color: #f8fafc !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
-  margin: 0 0.4rem !important;
+  box-shadow: none !important;
+  margin: 0 0.25rem !important;
   cursor: pointer !important;
   transition: all 0.2s ease !important;
 }
@@ -314,21 +310,21 @@ const options = computed(() => ({
 /* Export Buttons Styling */
 .dt-buttons {
   display: inline-flex !important;
-  gap: 0.5rem !important;
-  margin-left: 0.5rem !important;
+  gap: 0.35rem !important;
+  margin-left: 0.35rem !important;
 }
 
 .dt-buttons .btn-modern-excel,
 .dt-buttons .btn-modern-pdf,
 .dt-buttons .btn-modern-print {
-  border-radius: 8px !important;
+  border-radius: 6px !important;
   font-weight: 600 !important;
-  font-size: 0.82rem !important;
-  padding: 0.42rem 0.95rem !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-size: 0.74rem !important;
+  padding: 0.28rem 0.65rem !important;
+  transition: all 0.2s ease !important;
   display: inline-flex !important;
   align-items: center !important;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: none !important;
 }
 
 /* Excel */
@@ -377,7 +373,7 @@ const options = computed(() => ({
    PAGINATION & INFO
 ======================================================== */
 .dataTables_wrapper .dataTables_info {
-  font-size: 0.86rem !important;
+  font-size: 0.78rem !important;
   color: #64748b !important;
   padding-top: 0 !important;
 }
@@ -386,24 +382,24 @@ const options = computed(() => ({
   margin: 0 !important;
   display: flex !important;
   align-items: center !important;
-  gap: 0.3rem !important;
+  gap: 0.2rem !important;
 }
 
 .dataTables_wrapper .dataTables_paginate .pagination .page-item .page-link {
-  border-radius: 8px !important;
-  border: 1px solid #cbd5e1 !important;
+  border-radius: 6px !important;
+  border: 1px solid #e2e8f0 !important;
   background-color: #ffffff !important;
-  color: #334155 !important;
+  color: #475569 !important;
   font-weight: 600 !important;
-  font-size: 0.86rem !important;
-  padding: 0.4rem 0.8rem !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-size: 0.76rem !important;
+  padding: 0.25rem 0.55rem !important;
+  transition: all 0.15s ease !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-width: 36px !important;
-  height: 36px !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+  min-width: 28px !important;
+  height: 28px !important;
+  box-shadow: none !important;
 }
 
 .dataTables_wrapper
@@ -467,40 +463,34 @@ const options = computed(() => ({
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.32rem 0.55rem;
-  background: rgba(248, 250, 252, 0.85);
-  border: 1px solid rgba(203, 213, 225, 0.65);
-  border-radius: 12px;
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 0.9),
-    0 2px 8px rgba(15, 23, 42, 0.04);
-  backdrop-filter: blur(10px);
-  transition: all 0.25s ease;
+  gap: 0.3rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .modern-bgi-datatable tbody tr:hover .table-actions-group {
-  background: rgba(255, 255, 255, 0.95);
-  border-color: rgba(148, 163, 184, 0.5);
-  box-shadow:
-    inset 0 1px 2px rgba(255, 255, 255, 1),
-    0 4px 14px rgba(15, 23, 42, 0.07);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .table-action-btn {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   padding: 0 !important;
-  border-radius: 9px !important;
+  border-radius: 6px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-size: 1.15rem !important;
+  font-size: 0.92rem !important;
   border: 1px solid transparent !important;
   cursor: pointer !important;
   position: relative;
   overflow: hidden;
-  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  transition: all 0.2s ease !important;
   outline: none !important;
   background-color: transparent;
   z-index: 1;

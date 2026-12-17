@@ -3,9 +3,11 @@ import { useRoute } from "vue-router";
 import { useToast } from "vue-toastification";
 import { ref, onMounted } from "vue";
 import { useSessionUser } from "../../../composables/useSessionUser.js";
+import { useMenuPermission } from "../../../composables/usePermission.js";
 import ModernLoading from "../../../components/Loading/ModernLoading.vue";
 import { PermissionUserService } from "../../../service/PermissionUser/PermissionUserService.js";
 const user = useSessionUser();
+const permissions = useMenuPermission("/admin-v1/PermissionUser");
 const route = useRoute();
 const toast = useToast();
 const loading = ref(false);
@@ -420,7 +422,12 @@ onMounted(() => {
               <tr>
                 <td></td>
                 <td>
-                  <button class="btn btn-primary">Simpan</button>
+                  <button
+                    v-if="permissions.canUpdate"
+                    class="btn btn-primary"
+                  >
+                    Simpan
+                  </button>
                   &nbsp;&nbsp;
                   <button @click="$router.go(-1)" class="btn btn-warning">
                     <b>Kembali</b>

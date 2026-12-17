@@ -8,11 +8,17 @@ import MasterDivisi from "../modules/MasterDivisi/MasterDivisi.vue";
 import PermissionUser from "../modules/PermissionUser/PermissionUser.vue";
 import NotFound from "../modules/NotFound/NotFound.vue";
 import { useToken } from "../composables/useSessionUser.js";
+import {
+  ensureMenuPermissions,
+  hasViewPermission,
+} from "../composables/usePermission.js";
 import MasterUser from "../modules/MasterUser/MasterUser.vue";
 import Groupuker from "../modules/MasterGroupuker/MasterGroupuker.vue";
 import MasterBagian from "../modules/MasterBagian/MasterBagian.vue";
 import MasterJabatan from "../modules/MasterJabatan/MasterJabatan.vue";
 import SettingPermission from "../modules/PermissionUser/SettingPermission/SettingPermission.vue";
+
+import MasterAtm from "../modules/MasterAtm/MasterAtm.vue";
 
 const routes = [
   {
@@ -39,6 +45,9 @@ const routes = [
         path: "Dashboard",
         name: "Dashboard",
         component: Dashboard,
+        meta: {
+          skipPermission: true,
+        },
       },
       {
         path: "MasterGroupUnitkerja",
@@ -59,6 +68,9 @@ const routes = [
         path: "PermissionUser/SettingPermission/:id/:flag",
         name: "SettingPermissionUser",
         component: SettingPermission,
+        meta: {
+          permissionUrl: "/admin-v1/PermissionUser",
+        },
       },
       {
         path: "MasterUser",
@@ -85,6 +97,11 @@ const routes = [
         name: "MasterJabatan",
         component: MasterJabatan,
       },
+      {
+        path: "MasterAtm",
+        name: "MasterAtm",
+        component: MasterAtm,
+      },
     ],
   },
   {
@@ -99,7 +116,7 @@ const router = createRouter({
   routes,
 });
 
-router.beforeEach((to, from) => {
+router.beforeEach(async (to) => {
   const token = useToken().value;
 
   if (to.meta.requiresAuth && !token) {
@@ -108,6 +125,17 @@ router.beforeEach((to, from) => {
 
   if (to.meta.guest && token) {
     return "/admin-v1/Dashboard";
+  }
+
+  if (to.meta.requiresAuth && token && !to.meta.skipPermission) {
+    await ensureMenuPermissions();
+    const targetUrl = to.meta.permissionUrl || to.path;
+    if (!hasViewPermission(targetUrl)) {
+      return {
+        name: "NotFound",
+        params: { pathMatch: to.path.split("/").filter(Boolean) },
+      };
+    }
   }
 
   return true;

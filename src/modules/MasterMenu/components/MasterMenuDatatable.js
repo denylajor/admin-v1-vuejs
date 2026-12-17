@@ -1,6 +1,6 @@
 import { ActionButton } from "../../../components/Button/ActionButton";
 
-export const MasterMenuDatatable = () => {
+export const MasterMenuDatatable = (permissions) => {
   return [
     {
       data: null,
@@ -56,14 +56,43 @@ export const MasterMenuDatatable = () => {
       className: "text-center",
 
       render(data, type, row) {
-        // ${ActionButton({ id: row.id_menu, icon: "bx bx-show", className: "view", title: "Lihat Detail Menu" })}
-        // ${ActionButton({ id: row.id_menu, icon: "bx bx-check-circle", className: "approve", title: "Approve" })}
-        return `
-          <div class="table-actions-group">
-            ${ActionButton({ id: row.id_menu, icon: "bx bx-edit-alt", className: "edit", title: "Edit Data Menu" })}
-            ${ActionButton({ id: row.id_menu, icon: "bx bx-trash", className: "delete", title: "Hapus Data Menu" })}
-          </div>
-        `;
+        const perm = permissions?.value ?? permissions ?? {};
+        const buttons = [
+          perm.canView
+            ? ActionButton({
+                id: row.id_menu,
+                icon: "bx bx-show",
+                className: "view",
+                title: "Lihat Detail Menu",
+              })
+            : "",
+          perm.canUpdate
+            ? ActionButton({
+                id: row.id_menu,
+                icon: "bx bx-edit-alt",
+                className: "edit",
+                title: "Edit Data Menu",
+              })
+            : "",
+          perm.canDelete
+            ? ActionButton({
+                id: row.id_menu,
+                icon: "bx bx-trash",
+                className: "delete",
+                title: "Hapus Data Menu",
+              })
+            : "",
+          perm.canApprove
+            ? ActionButton({
+                id: row.id_menu,
+                icon: "bx bx-check-circle",
+                className: "approve",
+                title: "Approve",
+              })
+            : "",
+        ].join("");
+
+        return `<div class="table-actions-group">${buttons}</div>`;
 
         // <button
         //       type="button"

@@ -2,7 +2,7 @@ import { render } from "vue";
 import { ActionButton } from "../../../components/Button/ActionButton";
 import { CustomButton } from "../../../components/Button/CustomButton";
 
-export const MasterUserDatatable = () => {
+export const MasterUserDatatable = (permissions) => {
   return [
     {
       data: null,
@@ -61,6 +61,7 @@ export const MasterUserDatatable = () => {
       searchable: false,
       className: "text-center",
       render(data, type, row) {
+        const perm = permissions?.value ?? permissions ?? {};
         const isActiveButton =
           row.is_active == 1
             ? CustomButton({
@@ -78,13 +79,27 @@ export const MasterUserDatatable = () => {
                 flag: row.is_active,
               });
 
-        return `
-          <div class="table-actions-group">
-            ${ActionButton({ id: row.id_user, icon: "bx bx-edit-alt", className: "edit", title: "Edit Data User" })}
-            ${isActiveButton}
-            ${ActionButton({ id: row.id_user, icon: "bx bx-trash", className: "delete", title: "Hapus Data User" })}
-          </div>
-        `;
+        const buttons = [
+          perm.canUpdate
+            ? ActionButton({
+                id: row.id_user,
+                icon: "bx bx-edit-alt",
+                className: "edit",
+                title: "Edit Data User",
+              })
+            : "",
+          perm.canUpdate ? isActiveButton : "",
+          perm.canDelete
+            ? ActionButton({
+                id: row.id_user,
+                icon: "bx bx-trash",
+                className: "delete",
+                title: "Hapus Data User",
+              })
+            : "",
+        ].join("");
+
+        return `<div class="table-actions-group">${buttons}</div>`;
       },
     },
   ];

@@ -5,6 +5,10 @@ import DataTable from "../../components/DataTable/DataTable.vue";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import Modal from "../../components/Modal/Modal.vue";
 import { useSessionUser } from "../../composables/useSessionUser.js";
+import {
+  useMenuPermission,
+  usePermissionKey,
+} from "../../composables/usePermission.js";
 import swal from "../../components/Swal/swal.js";
 import { GroupUkerService } from "../../service/MasterGroupUker/MasterGroupUkerService.js";
 import ModernLoading from "../../components/Loading/ModernLoading.vue";
@@ -15,7 +19,9 @@ const loading = ref(false);
 const dataGroupUker = ref([]);
 const formGroupUker = ref();
 const modalGroupUker = ref();
-const columns = GroupUkerDatatable();
+const permissions = useMenuPermission();
+const permissionKey = usePermissionKey(permissions);
+const columns = GroupUkerDatatable(permissions);
 const user = useSessionUser();
 
 const loadData = async () => {
@@ -59,6 +65,7 @@ const handleSubmit = async () => {
 };
 
 const onEdit = async (id) => {
+  if (!permissions.value.canUpdate) return;
   try {
     const response = await GroupUkerService.getEditData(id);
 
@@ -71,6 +78,7 @@ const onEdit = async (id) => {
 };
 
 const onDelete = async (id) => {
+  if (!permissions.value.canDelete) return;
   const result = await swal.fire({
     title: "Hapus Data Ini?",
     text: "Apakah anda yakin ingin menghapus data ini?",
@@ -181,13 +189,14 @@ onMounted(() => {
       <DataTableToolbar
         title="Daftar Group Unit Kerja"
         badgeText="Admin Portal"
-        :showCreate="true"
+        :showCreate="permissions.canInsert"
         createText="Tambah Group Uker Baru"
         @create="openModal"
         @refresh="refreshData"
       />
 
       <DataTable
+        :key="permissionKey"
         :data="dataGroupUker"
         :columns="columns"
         title="Export Data Group Uker"

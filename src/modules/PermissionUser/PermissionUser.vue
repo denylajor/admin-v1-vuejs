@@ -7,12 +7,18 @@ import ModernLoading from "../../components/Loading/ModernLoading.vue";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import { MasterJabatanService } from "../../service/MasterJabatan/MasterJabatanService.js";
 import { PermissionUserDatatables } from "./components/PermissionUserDatatables.js";
+import {
+  useMenuPermission,
+  usePermissionKey,
+} from "../../composables/usePermission.js";
 
 const router = useRouter();
 const toast = useToast();
 const loading = ref(false);
 const dataPermissionUser = ref([]);
-const columns = PermissionUserDatatables();
+const permissions = useMenuPermission();
+const permissionKey = usePermissionKey(permissions);
+const columns = PermissionUserDatatables(permissions);
 
 const loadData = async () => {
   loading.value = true;
@@ -33,6 +39,7 @@ const onView = async (id) => {
 };
 
 const customBtn = async (id, flag) => {
+  if (!permissions.value.canUpdate) return;
   router.push(`/admin-v1/PermissionUser/SettingPermission/${id}/${flag}`);
 };
 
@@ -87,6 +94,7 @@ onMounted(() => {
       />
 
       <DataTable
+        :key="permissionKey"
         :data="dataPermissionUser"
         :columns="columns"
         title="Export Data Permission User"

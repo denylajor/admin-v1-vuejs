@@ -1,4 +1,5 @@
 import { ref } from "vue";
+import { clearMenuPermissions } from "./usePermission.js";
 
 const sessionUser = ref(JSON.parse(localStorage.getItem("user-role") || null));
 
@@ -28,4 +29,5 @@ export function clearSessionUser() {
 
   localStorage.removeItem("user-role");
   localStorage.removeItem("token-user");
+  clearMenuPermissions();
 }

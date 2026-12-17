@@ -7,6 +7,10 @@ import ModernLoading from "../../components/Loading/ModernLoading.vue";
 import DataTableToolbar from "../../components/DataTable/DataTableToolbar.vue";
 import Modal from "../../components/Modal/Modal.vue";
 import { useSessionUser } from "../../composables/useSessionUser.js";
+import {
+  useMenuPermission,
+  usePermissionKey,
+} from "../../composables/usePermission.js";
 import swal from "../../components/Swal/swal.js";
 
 import { MasterBagianService } from "../../service/MasterBagian/MasterBagianService.js";
@@ -20,7 +24,9 @@ const selectedDivisi = ref(null);
 const formMasterBagian = ref();
 const modalBagian = ref();
 const user = useSessionUser();
-const columns = MasterBagianDatatable();
+const permissions = useMenuPermission();
+const permissionKey = usePermissionKey(permissions);
+const columns = MasterBagianDatatable(permissions);
 
 const loadBagian = async () => {
   loading.value = true;
@@ -75,6 +81,7 @@ const closeModal = () => {
 };
 
 const onEdit = async (id) => {
+  if (!permissions.value.canUpdate) return;
   try {
     const response = await MasterBagianService.getEditData(id);
     formMasterBagian.value.idBagian.value = response.data.id_bagian;
@@ -90,6 +97,7 @@ const onEdit = async (id) => {
 };
 
 const onDelete = async (id) => {
+  if (!permissions.value.canDelete) return;
   const result = await swal.fire({
     title: "Hapus Data Ini?",
     text: "Apakah anda yakin ingin menghapus data ini?",
@@ -211,13 +219,14 @@ onMounted(async () => {
       <DataTableToolbar
         title="Daftar Bagian"
         badgeText="Admin Portal"
-        :showCreate="true"
+        :showCreate="permissions.canInsert"
         createText="Tambah Bagian Baru"
         @create="openModal"
         @refresh="refreshData"
       />
 
       <DataTable
+        :key="permissionKey"
         :data="dataMasterBagian"
         :columns="columns"
         title="Export Data Master Bagian"
