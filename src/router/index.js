@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import Auth from "../modules/Auth/Auth.vue";
 import DefaultLayout from "../layouts/default-layout.vue";
 import Dashboard from "../modules/Dashboard/Dashboard.vue";
+import Profile from "../modules/Profile/Profile.vue";
 import MasterMenu from "../modules/MasterMenu/MasterMenu.vue";
 import MasterUnitKerja from "../modules/MasterUnitKerja/MasterUnitKerja.vue";
 import MasterDivisi from "../modules/MasterDivisi/MasterDivisi.vue";
@@ -17,8 +18,6 @@ import Groupuker from "../modules/MasterGroupuker/MasterGroupuker.vue";
 import MasterBagian from "../modules/MasterBagian/MasterBagian.vue";
 import MasterJabatan from "../modules/MasterJabatan/MasterJabatan.vue";
 import SettingPermission from "../modules/PermissionUser/SettingPermission/SettingPermission.vue";
-
-import MasterAtm from "../modules/MasterAtm/MasterAtm.vue";
 
 const routes = [
   {
@@ -45,6 +44,14 @@ const routes = [
         path: "Dashboard",
         name: "Dashboard",
         component: Dashboard,
+        meta: {
+          skipPermission: true,
+        },
+      },
+      {
+        path: "Profile",
+        name: "Profile",
+        component: Profile,
         meta: {
           skipPermission: true,
         },
@@ -96,11 +103,6 @@ const routes = [
         path: "MasterJabatan",
         name: "MasterJabatan",
         component: MasterJabatan,
-      },
-      {
-        path: "MasterAtm",
-        name: "MasterAtm",
-        component: MasterAtm,
       },
     ],
   },

@@ -244,11 +244,11 @@ onBeforeUnmount(() => {
 
       <li
         class="menu-item"
-        :class="{ active: activeItem === '/admin-v1/Dashboard' }"
+        :class="{ active: activeItem === '/admin-v1/Profile' }"
       >
         <RouterLink
-          to="/admin-v1/Dashboard"
-          @click="setActive('/admin-v1/Dashboard')"
+          to="/admin-v1/Profile"
+          @click="setActive('/admin-v1/Profile')"
           class="menu-link d-flex justify-content-between align-items-center"
         >
           <div class="d-flex align-items-center">
@@ -381,7 +381,10 @@ onBeforeUnmount(() => {
               class="rounded-circle border border-warning flex-shrink-0"
               style="width: 24px; height: 24px; object-fit: cover"
             />
-            <span class="text-white text-truncate fw-semibold" style="font-size: 0.76rem">
+            <span
+              class="text-white text-truncate fw-semibold"
+              style="font-size: 0.76rem"
+            >
               {{ user.nama_lengkap }}
             </span>
             <i class="bx bx-chevron-up text-warning ms-auto flex-shrink-0"></i>
